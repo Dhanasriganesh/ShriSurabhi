@@ -1,0 +1,62 @@
+rules_version = '2';
+// Change the email below to the same address used in VITE_ADMIN_EMAILS.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function emailIsAdmin() {
+      return signedIn()
+        && request.auth.token.email.matches('(?i)^admin@shrisurabhi[.]com$');
+    }
+
+    function isAdmin() {
+      return emailIsAdmin() || (
+        signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /orders/{id} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if signedIn() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    match /users/{id} {
+      allow read: if signedIn() && (request.auth.uid == id || isAdmin());
+      allow create: if signedIn()
+        && request.auth.uid == id
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == (emailIsAdmin() ? 'admin' : 'customer');
+      allow update: if isAdmin() || (
+        signedIn()
+        && request.auth.uid == id
+        && request.resource.data.role == resource.data.role
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /messages/{id} {
+      allow create: if request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() < 4000;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

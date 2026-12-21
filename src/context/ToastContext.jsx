@@ -19,9 +19,9 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div className="pointer-events-none fixed bottom-5 right-5 z-50 flex w-[min(100%-2rem,20rem)] flex-col gap-2">
+      <div className="pointer-events-none fixed bottom-[calc(5.6rem+env(safe-area-inset-bottom))] right-4 z-50 flex w-[min(100%-2rem,20rem)] flex-col gap-2 md:bottom-5 md:right-5">
         {toasts.map((item) => (
-          <div key={item.id} className="bg-ink px-4 py-3 text-sm text-cream shadow-lg">
+          <div key={item.id} className="rounded-2xl bg-ink px-4 py-3 text-sm text-cream shadow-lg">
             {item.message}
           </div>
         ))}

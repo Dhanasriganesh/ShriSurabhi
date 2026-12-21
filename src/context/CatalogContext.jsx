@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { firebaseReady } from '../firebase/config'
-import { byShelf, cloneCatalogue } from '../data/catalogue'
+import { byShelf, cloneCatalogue, enrichCatalogue } from '../data/catalogue'
 import { writeJson } from '../lib/storage'
 import {
   KEYS,
@@ -15,7 +15,7 @@ import {
 const CatalogContext = createContext(null)
 
 export function CatalogProvider({ children }) {
-  const [products, setProducts] = useState(() => (firebaseReady ? [] : loadStoredProducts() || cloneCatalogue()))
+  const [products, setProducts] = useState(() => (firebaseReady ? [] : enrichCatalogue(loadStoredProducts())))
   const [loading, setLoading] = useState(firebaseReady)
   const [preview, setPreview] = useState(false)
   const [dbError, setDbError] = useState('')
@@ -28,7 +28,7 @@ export function CatalogProvider({ children }) {
     if (!firebaseReady) return undefined
     return watchProducts((list, meta) => {
       if (meta?.preview) setProducts(cloneCatalogue())
-      else setProducts(list.slice().sort(byShelf))
+      else setProducts(enrichCatalogue(list))
       setPreview(Boolean(meta?.preview))
       setDbError(meta?.error ? 'Firestore is not readable yet. Publish the security rules to go live.' : '')
       setLoading(false)

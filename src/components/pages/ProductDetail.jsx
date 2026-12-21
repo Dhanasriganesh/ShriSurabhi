@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ProductCard from '../product/ProductCard'
-import FlourMark from '../ui/FlourMark'
+import ProductVisual from '../product/ProductVisual'
 import Qty from '../ui/Qty'
+import Bi from '../ui/Bi'
 import { useCart } from '../../context/CartContext'
 import { useCatalog } from '../../context/CatalogContext'
-import { byShelf, linePrice, PACKS, packNote } from '../../data/catalogue'
+import { byShelf, linePrice, PACKS, packNote, packNoteKn } from '../../data/catalogue'
 import { inr } from '../../lib/format'
 import { useTitle } from '../../lib/useTitle'
 
@@ -16,14 +17,15 @@ export default function ProductDetail() {
   const product = products.find((item) => item.slug === slug || item.id === slug)
   const [pack, setPack] = useState(1)
   const [qty, setQty] = useState(1)
-  useTitle(product ? `${product.name} · Shri Surabhi Flours` : 'Flour · Shri Surabhi Flours')
+  useTitle(product ? `${product.name} · Shri Surabhi Products` : 'Product · Shri Surabhi Products')
 
-  if (loading) return <div className="pt-36 wrap"><div className="h-80 animate-pulse bg-paper" /></div>
+  if (loading) return <div className="wrap pt-24 md:pt-40"><div className="h-64 animate-pulse rounded-[1.35rem] bg-paper md:h-80" /></div>
   if (!product || product.active === false) {
     return (
-      <div className="wrap py-36">
-        <h1 className="display text-5xl">That flour isn't on the shelf.</h1>
-        <Link to="/flours" className="btn btn-solid mt-8">Back to flours</Link>
+      <div className="wrap py-24 md:py-36">
+        <h1 className="display text-4xl md:text-5xl">That product isn't on the shelf.</h1>
+        <p className="kn mt-3 text-xl md:text-2xl">ಆ ಉತ್ಪನ್ನ ಕಪಾಟಿನಲ್ಲಿ ಇಲ್ಲ.</p>
+        <Link to="/flours" className="btn btn-solid mt-8"><Bi en="Back to products" kn="ಉತ್ಪನ್ನಗಳಿಗೆ ಹಿಂತಿರುಗಿ" /></Link>
       </div>
     )
   }
@@ -33,75 +35,120 @@ export default function ProductDetail() {
     .sort(byShelf)
     .slice(0, 3)
   const maxPacks = Math.max(1, Math.floor(Number(product.stockKg) / pack))
+  const grainPack = product.id === 'jowar'
+    ? products.find((item) => item.id === 'cleaned-jowar' && item.active !== false)
+    : null
+  const soldOut = Number(product.stockKg) < pack
+  const total = inr(linePrice(product, pack) * qty)
 
   return (
-    <div className="pb-20 pt-28">
-      <div className="wrap grid items-center gap-12 md:grid-cols-2">
-        <div
-          className="flex min-h-[420px] items-center justify-center border border-line"
-          style={{ background: `linear-gradient(180deg, ${product.color}66, #fbf7f1 70%)` }}
-        >
-          <FlourMark color={product.color} className="h-72" />
+    <div className="pb-32 pt-24 md:pb-20 md:pt-40">
+      <div className="wrap grid items-center gap-6 md:grid-cols-2 md:gap-12">
+        <div className="panel flex min-h-[220px] items-center justify-center p-3 md:min-h-[420px] md:p-6">
+          <ProductVisual product={product} className="max-h-56 w-full md:max-h-[28rem]" markClassName="h-40 md:h-72" />
         </div>
         <div>
-          <p className="eyebrow">{product.grain}</p>
-          <h1 className="display mt-3 text-5xl md:text-6xl">{product.name}</h1>
-          <p className="mt-4 text-lg text-ink/70">{product.tagline}</p>
-          <p className="mt-4 max-w-lg leading-relaxed text-ink/80">{product.description}</p>
+          <p className="eyebrow hidden md:block">{product.grain}</p>
+          {product.grainKn ? <p className="kn mt-1 hidden text-sm text-ink/70 md:block">{product.grainKn}</p> : null}
+          <h1 className="display mt-1 text-[2.1rem] md:mt-3 md:text-6xl">{product.name}</h1>
+          {product.nameKn ? <p className="kn mt-1 text-xl md:mt-3 md:text-3xl">{product.nameKn}</p> : null}
+          <p className="mt-3 hidden text-lg text-ink/70 md:block">{product.tagline}</p>
+          {product.taglineKn ? <p className="kn mt-2 hidden text-base text-ink/70 md:block">{product.taglineKn}</p> : null}
+          <p className="mt-4 hidden max-w-lg leading-relaxed text-ink/80 md:block">{product.description}</p>
+          {product.descriptionKn ? <p className="kn mt-3 hidden max-w-lg leading-relaxed text-ink/80 md:block">{product.descriptionKn}</p> : null}
 
-          <div className="mt-6 flex gap-6 text-sm">
-            {product.protein ? <p><span className="text-ink/45">Protein</span><br />{product.protein}</p> : null}
-            {product.fiber ? <p><span className="text-ink/45">Fibre</span><br />{product.fiber}</p> : null}
-            <p><span className="text-ink/45">In the mill</span><br />{product.stockKg} kg</p>
+          <div className="mt-4 hidden gap-6 text-sm md:mt-6 md:flex">
+            {product.protein ? <p><span className="text-ink/45">Protein</span><span className="kn block text-xs text-ink/45">ಪ್ರೋಟೀನ್</span>{product.protein}</p> : null}
+            {product.fiber ? <p><span className="text-ink/45">Fibre</span><span className="kn block text-xs text-ink/45">ನಾರು</span>{product.fiber}</p> : null}
+            <p><span className="text-ink/45">In the mill</span><span className="kn block text-xs text-ink/45">ಗಿರಣಿಯಲ್ಲಿ</span>{product.stockKg} kg</p>
           </div>
-          <p className="mt-2 text-xs text-ink/45">Protein and fibre are approximate, per 100 g of this kind of flour.</p>
+          <p className="mt-2 hidden text-xs text-ink/45 md:block">Protein and fibre are approximate, per 100 g of this kind of flour.</p>
+          <p className="kn mt-1 hidden text-xs text-ink/45 md:block">ಪ್ರೋಟೀನ್ ಮತ್ತು ನಾರು ಅಂದಾಜು, ಈ ಹಿಟ್ಟಿನ 100 ಗ್ರಾಂಗೆ.</p>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            {(product.bestFor || []).map((item) => (
-              <span key={item} className="border border-line px-3 py-1 text-sm">{item}</span>
+          <div className="mt-4 hidden flex-wrap gap-2 md:mt-6 md:flex">
+            {(product.bestFor || []).map((item, index) => (
+              <span key={item} className="chip bg-white px-3 py-1 text-sm shadow-sm">
+                {item}
+                {product.bestForKn?.[index] ? <span className="kn mt-0.5 block text-xs">{product.bestForKn[index]}</span> : null}
+              </span>
             ))}
           </div>
 
-          <div className="mt-8">
+          <div className="mt-5 md:mt-8">
             <p className="text-sm text-ink/60">Pack</p>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <p className="kn text-sm text-ink/60">ಪ್ಯಾಕ್</p>
+            <div className="mt-2 grid grid-cols-3 gap-2 md:flex md:flex-wrap">
               {PACKS.map((kg) => (
                 <button
                   key={kg}
                   type="button"
                   onClick={() => { setPack(kg); setQty(1) }}
-                  className={`px-4 py-3 text-left text-sm ${pack === kg ? 'bg-ink text-cream' : 'border border-line'}`}
+                  className={`rounded-2xl px-2 py-3 text-left text-sm md:px-4 ${pack === kg ? 'bg-ink text-cream shadow-md' : 'bg-white shadow-sm'}`}
                 >
                   <span className="block">{kg} kg</span>
-                  <span className={`block text-xs ${pack === kg ? 'text-cream/70' : 'text-ink/50'}`}>{inr(linePrice(product, kg))} · {packNote(kg)}</span>
+                  <span className={`block text-xs ${pack === kg ? 'text-cream/80' : 'text-ink/50'}`}>{inr(linePrice(product, kg))}</span>
+                  <span className={`hidden text-xs md:block ${pack === kg ? 'text-cream/80' : 'text-ink/50'}`}>{packNote(kg)}</span>
+                  <span className={`kn hidden text-xs md:block ${pack === kg ? 'text-cream/80' : 'text-ink/50'}`}>{packNoteKn(kg)}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-4">
+          <div className="mt-5 hidden flex-wrap items-center gap-4 md:mt-6 md:flex">
             <Qty value={qty} max={Math.min(20, maxPacks)} onChange={setQty} />
             <button
               type="button"
               className="btn btn-solid"
-              disabled={Number(product.stockKg) < pack}
+              disabled={soldOut}
               onClick={() => addItem(product, pack, qty)}
             >
-              Add {inr(linePrice(product, pack) * qty)}
+              <Bi en={`Add ${total}`} kn={`${total} ಸೇರಿಸಿ`} />
             </button>
           </div>
-          <p className="mt-4 text-sm text-ink/55">5 kg is 6% less per kilo. 10 kg is 10% less. Delivery is arranged from the mill.</p>
+          <div className="mt-4 flex items-center gap-3 md:hidden">
+            <Qty value={qty} max={Math.min(20, maxPacks)} onChange={setQty} />
+            <p className="text-sm text-ink/60">{product.stockKg} kg left</p>
+          </div>
+          <p className="mt-4 hidden text-sm text-ink/55 md:block">5 kg is 6% less per kilo. 10 kg is 10% less. Delivery is arranged from the mill.</p>
+          <p className="kn mt-1 hidden text-sm text-ink/55 md:block">5 ಕೆಜಿಗೆ ಪ್ರತಿ ಕೆಜಿ 6% ಕಡಿಮೆ. 10 ಕೆಜಿಗೆ 10% ಕಡಿಮೆ. ವಿತರಣೆಯನ್ನು ಗಿರಣಿಯಿಂದ ವ್ಯವಸ್ಥೆ ಮಾಡಲಾಗುತ್ತದೆ.</p>
         </div>
       </div>
 
+      {grainPack ? (
+        <div className="wrap panel mt-8 p-4 md:mt-16 md:flex md:items-center md:gap-8 md:p-6">
+          <ProductVisual product={grainPack} className="mx-auto h-36 w-32 md:h-56 md:w-48" markClassName="h-28 md:h-40" />
+          <div>
+            <p className="eyebrow mt-3 md:mt-0">Also from the mill</p>
+            <p className="kn mt-1 text-sm">ಗಿರಣಿಯಿಂದ ಇನ್ನೊಂದು</p>
+            <h2 className="display mt-2 text-3xl md:mt-3 md:text-4xl">{grainPack.name}</h2>
+            <p className="kn mt-1 text-lg md:mt-2 md:text-2xl">{grainPack.nameKn}</p>
+            <p className="mt-3 hidden max-w-xl text-ink/75 md:block">{grainPack.description}</p>
+            <p className="kn mt-2 hidden max-w-xl text-ink/75 md:block">{grainPack.descriptionKn}</p>
+            <Link to={`/flours/${grainPack.slug}`} className="btn btn-line mt-4 md:mt-5"><Bi en="See the grain pack" kn="ಧಾನ್ಯದ ಪ್ಯಾಕ್ ನೋಡಿ" /></Link>
+          </div>
+        </div>
+      ) : null}
+
       {related.length > 0 ? (
-        <div className="wrap mt-20">
-          <h2 className="display text-4xl">Alongside it</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="wrap mt-10 md:mt-20">
+          <h2 className="display text-3xl md:text-4xl">Alongside it</h2>
+          <p className="kn mt-1 text-lg md:mt-2 md:text-2xl">ಇದರ ಜೊತೆಗೆ</p>
+          <div className="mt-4 grid grid-cols-2 gap-2 md:mt-6 md:gap-5 lg:grid-cols-3">
             {related.map((item) => <ProductCard key={item.id} product={item} />)}
           </div>
         </div>
       ) : null}
+
+      <div className="fixed inset-x-3 bottom-[calc(4.7rem+env(safe-area-inset-bottom))] z-30 rounded-[1.4rem] bg-white/95 p-2 shadow-[0_12px_28px_rgba(133,14,6,0.12)] md:hidden">
+        <button
+          type="button"
+          className="btn btn-solid w-full !min-h-0 py-2.5"
+          disabled={soldOut}
+          onClick={() => addItem(product, pack, qty)}
+        >
+          {soldOut ? 'Sold out · ಮುಗಿದಿದೆ' : `Add ${total} · ${total} ಸೇರಿಸಿ`}
+        </button>
+      </div>
     </div>
   )
 }

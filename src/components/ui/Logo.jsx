@@ -1,18 +1,22 @@
-export default function Logo({ light = false }) {
-  const mark = light ? '#E4C27A' : '#1C1712'
-  const ear = light ? '#1C1712' : '#E4C27A'
+import logo from '../../assets/ssplogo-crop.jpg'
+
+export default function Logo({ light = false, size = 'header' }) {
+  const height = size === 'hero' ? 'h-24 md:h-44' : size === 'footer' ? 'h-16 md:h-28' : size === 'mark' ? 'h-10' : 'h-10 md:h-14'
+  const showWord = size !== 'mark'
   return (
-    <span className="inline-flex items-center gap-3">
-      <svg viewBox="0 0 36 36" className="h-9 w-9" aria-hidden="true">
-        <circle cx="18" cy="18" r="17" fill={mark} />
-        <path d="M18 7.5c1.6 3.4 1.6 5.2 0 8.6-1.6-3.4-1.6-5.2 0-8.6z" fill={ear} />
-        <circle cx="18" cy="21" r="7.2" fill="none" stroke={ear} strokeWidth="1.3" />
-        <path d="M18 16.5v8" stroke={ear} strokeWidth="1.3" strokeLinecap="round" />
-      </svg>
-      <span className="leading-none">
-        <span className={`block font-display text-[1.15rem] tracking-tight ${light ? 'text-cream' : 'text-ink'}`}>Shri Surabhi</span>
-        <span className={`mt-1 block text-[10px] tracking-[0.28em] uppercase ${light ? 'text-brass' : 'text-brass-deep'}`}>Flours</span>
-      </span>
+    <span className="inline-flex items-center gap-2 md:gap-3">
+      <img
+        src={logo}
+        alt="Shri Surabhi Products"
+        className={`${height} w-auto rounded-xl ${light ? 'ring-1 ring-cream/40' : 'shadow-sm'}`}
+      />
+      {showWord ? (
+        <span className="leading-tight">
+          <span className={`block font-display text-[0.98rem] tracking-tight md:text-[1.05rem] ${light ? 'text-cream' : 'text-ink'}`}>Shri Surabhi</span>
+          <span className={`kn mt-0.5 block text-[0.75rem] md:text-[0.8rem] ${light ? 'text-cream' : 'text-ink'}`}>ಶ್ರೀ ಸುರಭಿ</span>
+          <span className={`mt-0.5 hidden text-[10px] tracking-[0.22em] uppercase md:block ${light ? 'text-cream/80' : 'text-ink/70'}`}>Products</span>
+        </span>
+      ) : null}
     </span>
   )
 }

@@ -42,20 +42,22 @@ export function waHref(phone) {
 export function friendlyError(error) {
   const code = String(error?.code || '')
   if (code.includes('permission-denied')) {
-    return 'Firestore refused this change. Publish the security rules, then sign in with the admin email.'
+    return 'Firestore refused this change. Publish the security rules, then sign in with the admin email. / ಫೈರ್‌ಸ್ಟೋರ್ ಈ ಬದಲಾವಣೆಯನ್ನು ನಿರಾಕರಿಸಿದೆ.'
   }
   if (code.includes('unavailable') || code.includes('network')) {
-    return 'The database is briefly unreachable. Try again in a moment.'
+    return 'The database is briefly unreachable. Try again in a moment. / ಡೇಟಾಬೇಸ್ ಸ್ವಲ್ಪ ಹೊತ್ತು ತಲುಪುತ್ತಿಲ್ಲ. ಸ್ವಲ್ಪ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.'
   }
   const auth = {
-    'auth/invalid-credential': 'That email and password do not match.',
-    'auth/email-already-in-use': 'An account with this email already exists.',
-    'auth/weak-password': 'Use at least 6 characters.',
-    'auth/invalid-email': 'Enter a valid email address.',
-    'auth/too-many-requests': 'Too many attempts. Wait a moment and try again.',
-    'auth/user-not-found': 'That email and password do not match.',
-    'auth/wrong-password': 'That email and password do not match.',
+    'auth/invalid-credential': 'That email and password do not match. / ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.',
+    'auth/email-already-in-use': 'An account with this email already exists. / ಈ ಇಮೇಲ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಖಾತೆ ಇದೆ.',
+    'auth/weak-password': 'Use at least 6 characters. / ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ.',
+    'auth/invalid-email': 'Enter a valid email address. / ಸರಿಯಾದ ಇಮೇಲ್ ಬರೆಯಿರಿ.',
+    'auth/too-many-requests': 'Too many attempts. Wait a moment and try again. / ಹೆಚ್ಚು ಪ್ರಯತ್ನಗಳು. ಸ್ವಲ್ಪ ಕಾದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    'auth/user-not-found': 'That email and password do not match. / ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.',
+    'auth/wrong-password': 'That email and password do not match. / ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.',
+    'auth/invalid-login-credentials': 'That email and password do not match. / ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.',
+    'auth/operation-not-allowed': 'Email sign-in is not enabled in Firebase yet. / ಫೈರ್‌ಬೇಸ್‌ನಲ್ಲಿ ಇಮೇಲ್ ಪ್ರವೇಶ ಇನ್ನೂ ಆನ್ ಆಗಿಲ್ಲ.',
   }
   if (auth[code]) return auth[code]
-  return error?.message || 'Something went wrong. Please try again.'
+  return error?.message || 'Something went wrong. Please try again. / ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'
 }

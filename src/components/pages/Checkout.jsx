@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import PageHeader from '../ui/PageHeader'
 import Field from '../ui/Field'
+import Bi from '../ui/Bi'
 import { useAuth } from '../../context/AuthContext'
 import { useCart } from '../../context/CartContext'
 import { useCatalog } from '../../context/CatalogContext'
@@ -26,7 +27,7 @@ export default function Checkout() {
     notes: '',
     payment: 'cod',
   })
-  useTitle('Checkout · Shri Surabhi Flours')
+  useTitle('Checkout · Shri Surabhi Products')
 
   const lines = items.map((item) => {
     const product = products.find((entry) => entry.id === item.productId && entry.active !== false)
@@ -34,6 +35,7 @@ export default function Checkout() {
       product,
       productId: item.productId,
       name: product?.name || 'Unavailable',
+      nameKn: product?.nameKn || 'ಲಭ್ಯವಿಲ್ಲ',
       packKg: item.packKg,
       qty: item.qty,
       unitPrice: product ? linePrice(product, item.packKg) : 0,
@@ -49,17 +51,17 @@ export default function Checkout() {
   async function onSubmit(event) {
     event.preventDefault()
     setError('')
-    if (!lines.length) return setError('Your cart is empty.')
-    if (lines.some((line) => !line.product)) return setError('Something in the cart is no longer milled.')
-    if (form.name.trim().length < 2) return setError('Add the name for delivery.')
-    if (!/^\d{10}$/.test(form.phone.trim())) return setError('Enter a 10-digit mobile number.')
-    if (form.address.trim().length < 6) return setError('Add a full address.')
-    if (!form.city.trim()) return setError('Add the city.')
-    if (!/^\d{6}$/.test(form.pincode.trim())) return setError('Enter a 6-digit PIN code.')
+    if (!lines.length) return setError('Your cart is empty. / ನಿಮ್ಮ ಬುಟ್ಟಿ ಖಾಲಿ ಇದೆ.')
+    if (lines.some((line) => !line.product)) return setError('Something in the cart is no longer milled. / ಬುಟ್ಟಿಯಲ್ಲಿ ಇನ್ನು ಬೀಸದ ವಸ್ತು ಇದೆ.')
+    if (form.name.trim().length < 2) return setError('Add the name for delivery. / ವಿತರಣೆಗೆ ಹೆಸರು ಬರೆಯಿರಿ.')
+    if (!/^\d{10}$/.test(form.phone.trim())) return setError('Enter a 10-digit mobile number. / 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಬರೆಯಿರಿ.')
+    if (form.address.trim().length < 6) return setError('Add a full address. / ಪೂರ್ಣ ವಿಳಾಸ ಬರೆಯಿರಿ.')
+    if (!form.city.trim()) return setError('Add the city. / ಊರು ಬರೆಯಿರಿ.')
+    if (!/^\d{6}$/.test(form.pincode.trim())) return setError('Enter a 6-digit PIN code. / 6 ಅಂಕಿಯ ಪಿನ್ ಕೋಡ್ ಬರೆಯಿರಿ.')
     for (const line of lines) {
       const need = line.packKg * line.qty
       if (need > Number(line.product.stockKg)) {
-        return setError(`Only ${line.product.stockKg} kg of ${line.product.name} is left.`)
+        return setError(`Only ${line.product.stockKg} kg of ${line.product.name} is left. / ${line.product.nameKn || line.product.name} ${line.product.stockKg} ಕೆಜಿ ಮಾತ್ರ ಉಳಿದಿದೆ.`)
       }
     }
     setBusy(true)
@@ -95,66 +97,82 @@ export default function Checkout() {
 
   if (!items.length) {
     return (
-      <div className="wrap py-36">
-        <h1 className="display text-5xl">Nothing to check out.</h1>
-        <Link to="/flours" className="btn btn-solid mt-6">Shop flours</Link>
+      <div className="wrap py-24 md:py-36">
+        <h1 className="display text-4xl md:text-5xl">Nothing to check out.</h1>
+        <p className="kn mt-3 text-2xl md:text-3xl">ಚೆಕ್‌ಔಟ್‌ಗೆ ಏನೂ ಇಲ್ಲ.</p>
+        <Link to="/flours" className="btn btn-solid mt-6"><Bi en="Shop products" kn="ಉತ್ಪನ್ನಗಳನ್ನು ಖರೀದಿಸಿ" /></Link>
       </div>
     )
   }
 
   return (
-    <div className="pb-20">
-      <PageHeader eyebrow="Checkout" title="Where should the flour go?" lede="We confirm the order from the mill, then collect payment on delivery." />
+    <div className="pb-8 md:pb-20">
+      <PageHeader
+        eyebrow="Checkout"
+        eyebrowKn="ಚೆಕ್‌ಔಟ್"
+        title="Where should the flour go?"
+        titleKn="ಹಿಟ್ಟು ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು?"
+        lede="We confirm the order from the mill, then collect payment on delivery."
+        ledeKn="ಗಿರಣಿಯಿಂದ ಆರ್ಡರ್ ದೃಢಪಡಿಸಿ, ನಂತರ ವಿತರಣೆಯ ವೇಳೆ ಪಾವತಿ ಪಡೆಯುತ್ತೇವೆ."
+      />
       <form className="wrap grid gap-10 lg:grid-cols-[1.2fr_0.8fr]" onSubmit={onSubmit}>
-        <div className="grid gap-4">
-          <Field label="Name">
+        <div className="panel grid gap-4 p-4 md:p-6">
+          <Field label="Name" labelKn="ಹೆಸರು">
             <input className="field" value={form.name} onChange={(event) => set('name', event.target.value)} required />
           </Field>
-          <Field label="Mobile">
+          <Field label="Mobile" labelKn="ಮೊಬೈಲ್">
             <input className="field" value={form.phone} onChange={(event) => set('phone', event.target.value)} inputMode="numeric" required />
           </Field>
-          <Field label="Address">
+          <Field label="Address" labelKn="ವಿಳಾಸ">
             <textarea className="field" value={form.address} onChange={(event) => set('address', event.target.value)} required />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="City">
+            <Field label="City" labelKn="ಊರು">
               <input className="field" value={form.city} onChange={(event) => set('city', event.target.value)} required />
             </Field>
-            <Field label="PIN code">
+            <Field label="PIN code" labelKn="ಪಿನ್ ಕೋಡ್">
               <input className="field" value={form.pincode} onChange={(event) => set('pincode', event.target.value)} inputMode="numeric" required />
             </Field>
           </div>
-          <Field label="Note for the mill" hint="Optional. Gate, shop name, or a preferred delivery day.">
+          <Field label="Note for the mill" labelKn="ಗಿರಣಿಗೆ ಟಿಪ್ಪಣಿ" hint="Optional. Gate, shop name, or a preferred delivery day." hintKn="ಐಚ್ಛಿಕ. ಗೇಟ್, ಅಂಗಡಿ ಹೆಸರು, ಅಥವಾ ಇಷ್ಟದ ವಿತರಣಾ ದಿನ.">
             <input className="field" value={form.notes} onChange={(event) => set('notes', event.target.value)} />
           </Field>
           <fieldset>
-            <legend className="mb-2 text-sm text-ink/70">Payment</legend>
+            <legend className="mb-2 text-sm text-ink/70">Payment <span className="kn">ಪಾವತಿ</span></legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {[
-                ['cod', 'Cash on delivery'],
-                ['upi', 'UPI when confirmed'],
-              ].map(([id, label]) => (
-                <label key={id} className={`cursor-pointer border px-4 py-3 text-sm ${form.payment === id ? 'border-ink bg-ink text-cream' : 'border-line'}`}>
+                ['cod', 'Cash on delivery', 'ವಿತರಣೆಯ ವೇಳೆ ನಗದು'],
+                ['upi', 'UPI when confirmed', 'ದೃಢಪಡಿಸಿದ ನಂತರ ಯುಪಿಐ'],
+              ].map(([id, label, labelKn]) => (
+                <label key={id} className={`cursor-pointer rounded-2xl px-4 py-3 text-sm ${form.payment === id ? 'bg-ink text-cream shadow-md' : 'bg-white shadow-sm'}`}>
                   <input className="sr-only" type="radio" name="payment" checked={form.payment === id} onChange={() => set('payment', id)} />
-                  {label}
+                  <Bi en={label} kn={labelKn} knClassName="text-xs" />
                 </label>
               ))}
             </div>
           </fieldset>
           {error ? <p className="text-sm text-clay" role="alert">{error}</p> : null}
-          <button className="btn btn-solid w-fit" disabled={busy} type="submit">{busy ? 'Placing…' : `Place order · ${inr(total)}`}</button>
+          <button className="btn btn-solid w-full md:w-fit" disabled={busy} type="submit">
+            {busy ? <Bi en="Placing…" kn="ಆರ್ಡರ್ ಆಗುತ್ತಿದೆ…" /> : <Bi en={`Place order · ${inr(total)}`} kn={`ಆರ್ಡರ್ ಮಾಡಿ · ${inr(total)}`} />}
+          </button>
         </div>
-        <aside className="h-fit border border-line bg-foam p-6">
-          <h2 className="font-display text-3xl">Your flour</h2>
+        <aside className="panel order-first h-fit p-4 md:p-6 lg:order-none">
+          <h2 className="font-display text-2xl md:text-3xl">Your order</h2>
+          <p className="kn mt-1 text-lg md:text-xl">ನಿಮ್ಮ ಆರ್ಡರ್</p>
           <ul className="mt-4 space-y-3 text-sm">
             {lines.map((line) => (
               <li key={`${line.productId}-${line.packKg}`} className="flex justify-between gap-4">
-                <span>{line.name}<br /><span className="text-ink/50">{line.qty} × {line.packKg} kg</span></span>
+                <span>
+                  {line.name}
+                  <span className="kn block text-xs">{line.nameKn}</span>
+                  <span className="text-ink/50">{line.qty} × {line.packKg} kg</span>
+                </span>
                 <span>{inr(line.lineTotal)}</span>
               </li>
             ))}
           </ul>
           <p className="mt-4 flex justify-between border-t border-line pt-4"><span>Total</span><span>{inr(total)}</span></p>
+          <p className="kn mt-1 text-sm">ಒಟ್ಟು</p>
         </aside>
       </form>
     </div>

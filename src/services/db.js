@@ -225,7 +225,9 @@ export async function saveSettings(settings) {
     email: String(settings.email || '').trim(),
     address: String(settings.address || '').trim(),
     hours: String(settings.hours || '').trim(),
+    hoursKn: String(settings.hoursKn || '').trim(),
     note: String(settings.note || '').trim(),
+    noteKn: String(settings.noteKn || '').trim(),
   }
   if (!firebaseReady) {
     writeJson(KEYS.settings, next)

@@ -1,4 +1,4 @@
-import { statusLabel } from '../../data/orders'
+import { statusLabel, statusLabelKn } from '../../data/orders'
 
 const dots = {
   pending: 'bg-saffron',
@@ -11,9 +11,12 @@ const dots = {
 
 export default function StatusPill({ status }) {
   return (
-    <span className="inline-flex items-center gap-2 text-sm text-ink">
+    <span className="inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1 text-sm text-ink">
       <span className={`h-1.5 w-1.5 rounded-full ${dots[status] || 'bg-ink'}`} />
-      {statusLabel(status)}
+      <span>
+        {statusLabel(status)}
+        <span className="kn mt-0.5 block text-xs">{statusLabelKn(status)}</span>
+      </span>
     </span>
   )
 }

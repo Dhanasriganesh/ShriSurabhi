@@ -3,21 +3,22 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useCart } from '../../context/CartContext'
 import Logo from '../ui/Logo'
+import Bi from '../ui/Bi'
 
 const links = [
-  { to: '/flours', label: 'Flours' },
-  { to: '/mill', label: 'The Mill' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/flours', label: 'Products', labelKn: 'ಉತ್ಪನ್ನಗಳು' },
+  { to: '/mill', label: 'The Mill', labelKn: 'ಗಿರಣಿ' },
+  { to: '/contact', label: 'Contact', labelKn: 'ಸಂಪರ್ಕ' },
 ]
 
-function Item({ to, label, onClick }) {
+function Item({ to, label, labelKn, onClick }) {
   return (
     <NavLink
       to={to}
       onClick={onClick}
-      className={({ isActive }) => `text-sm tracking-wide ${isActive ? 'text-brass-deep' : 'text-ink/75 hover:text-ink'}`}
+      className={({ isActive }) => `rounded-full px-3 py-2 text-sm tracking-wide ${isActive ? 'bg-ink text-cream' : 'text-ink/75 hover:bg-paper hover:text-ink'}`}
     >
-      {label}
+      <Bi en={label} kn={labelKn} knClassName="text-xs" />
     </NavLink>
   )
 }
@@ -42,53 +43,84 @@ export default function Header() {
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-line/80 bg-cream/85 backdrop-blur-md">
-      <div className="wrap flex h-[4.25rem] items-center justify-between gap-4">
-        <Link to="/" aria-label="Shri Surabhi Flours, home">
-          <Logo />
-        </Link>
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
-          {links.map((link) => <Item key={link.to} {...link} />)}
-        </nav>
-        <div className="flex items-center gap-4">
-          {!loading && isAdmin ? (
-            <Link to="/admin" className="hidden text-sm text-brass-deep md:inline">Admin</Link>
-          ) : null}
-          {!loading ? (
-            <Link to={profile ? '/account' : '/login'} className="hidden text-sm text-ink/80 hover:text-ink md:inline">
-              {profile ? profile.name.split(' ')[0] : 'Sign in'}
-            </Link>
-          ) : null}
-          <Link to="/cart" className="relative text-sm text-ink" aria-label={`Cart, ${count} items`}>
-            Cart
-            {count > 0 ? (
-              <span key={count} className="pop absolute -right-3 -top-2 grid h-5 min-w-5 place-items-center bg-ink px-1 text-[10px] text-cream">
-                {count}
-              </span>
-            ) : null}
+    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-[calc(0.55rem+env(safe-area-inset-top))] md:px-4 md:pt-3">
+      <div className="rounded-[1.4rem] bg-white/90 shadow-[0_12px_32px_rgba(133,14,6,0.08)] backdrop-blur-md md:rounded-[1.6rem] md:bg-white/90 md:shadow-[0_14px_36px_rgba(133,14,6,0.08)]">
+        <div className="flex h-14 items-center justify-between px-3 md:hidden">
+          <Link to="/" aria-label="Shri Surabhi Products, home">
+            <Logo />
           </Link>
-          <button
-            type="button"
-            className="text-sm md:hidden"
-            aria-expanded={open}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? 'Close' : 'Menu'}
-          </button>
-        </div>
-      </div>
-      {open ? (
-        <div className="border-t border-line bg-cream md:hidden">
-          <nav className="wrap flex flex-col gap-4 py-5" aria-label="Mobile">
-            {links.map((link) => <Item key={link.to} {...link} onClick={() => setOpen(false)} />)}
-            <Link to={profile ? '/account' : '/login'} className="text-sm" onClick={() => setOpen(false)}>
-              {profile ? 'Your account' : 'Sign in'}
+          <div className="flex items-center gap-2">
+            <Link to="/contact" className="rounded-full px-2 py-1 text-xs text-ink/70">
+              <Bi en="Contact" kn="ಸಂಪರ್ಕ" knClassName="text-[0.65rem]" />
             </Link>
-            {isAdmin ? <Link to="/admin" className="text-sm text-brass-deep" onClick={() => setOpen(false)}>Admin</Link> : null}
-          </nav>
+            <button
+              type="button"
+              className="grid h-10 w-10 place-items-center rounded-full bg-paper text-ink"
+              aria-expanded={open}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              onClick={() => setOpen((value) => !value)}
+            >
+              <span className="flex w-5 flex-col gap-1.5" aria-hidden="true">
+                <span className={`block h-px bg-ink transition ${open ? 'translate-y-[3.5px] rotate-45' : ''}`} />
+                <span className={`block h-px bg-ink transition ${open ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
+              </span>
+            </button>
+          </div>
         </div>
-      ) : null}
+
+        <div className="wrap hidden min-h-[5.5rem] items-center justify-between gap-4 py-2 md:flex">
+          <Link to="/" aria-label="Shri Surabhi Products, home">
+            <Logo />
+          </Link>
+          <nav className="flex items-center gap-1 rounded-full bg-paper p-1" aria-label="Primary">
+            {links.map((link) => <Item key={link.to} {...link} />)}
+          </nav>
+          <div className="flex items-center gap-2">
+            {!loading && isAdmin ? (
+              <Link to="/admin" className="rounded-full px-3 py-2 text-sm text-ink">
+                <Bi en="Admin" kn="ನಿರ್ವಾಹಕ" knClassName="text-xs" />
+              </Link>
+            ) : null}
+            {!loading ? (
+              <Link to={profile ? '/account' : '/login'} className="rounded-full px-3 py-2 text-sm text-ink/80 hover:bg-paper hover:text-ink">
+                {profile ? (profile.name || profile.email || 'Account').split(' ')[0] : <Bi en="Sign in" kn="ಪ್ರವೇಶ" knClassName="text-xs" />}
+              </Link>
+            ) : null}
+            <Link to="/cart" className="relative rounded-full bg-ink px-4 py-2 text-sm text-cream" aria-label={`Cart, ${count} items`}>
+              <Bi en="Cart" kn="ಬುಟ್ಟಿ" knClassName="text-xs" />
+              {count > 0 ? (
+                <span key={count} className="pop absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-cream px-1 text-[10px] text-ink">
+                  {count}
+                </span>
+              ) : null}
+            </Link>
+          </div>
+        </div>
+
+        {open ? (
+          <div className="border-t border-line/70 md:hidden">
+            <nav className="flex flex-col gap-2 px-3 py-3" aria-label="More">
+              <Link to="/flours" className="rounded-2xl bg-paper px-3 py-3 text-sm" onClick={() => setOpen(false)}>
+                <Bi en="Products" kn="ಉತ್ಪನ್ನಗಳು" />
+              </Link>
+              <Link to="/mill" className="rounded-2xl bg-paper px-3 py-3 text-sm" onClick={() => setOpen(false)}>
+                <Bi en="The mill" kn="ಗಿರಣಿ" />
+              </Link>
+              <Link to="/contact" className="rounded-2xl bg-paper px-3 py-3 text-sm" onClick={() => setOpen(false)}>
+                <Bi en="Contact" kn="ಸಂಪರ್ಕ" />
+              </Link>
+              <Link to={profile ? '/account' : '/login'} className="rounded-2xl bg-paper px-3 py-3 text-sm" onClick={() => setOpen(false)}>
+                {profile ? <Bi en="Account" kn="ಖಾತೆ" /> : <Bi en="Sign in" kn="ಪ್ರವೇಶ" />}
+              </Link>
+              {isAdmin ? (
+                <Link to="/admin" className="rounded-2xl bg-paper px-3 py-3 text-sm" onClick={() => setOpen(false)}>
+                  <Bi en="Admin" kn="ನಿರ್ವಾಹಕ" />
+                </Link>
+              ) : null}
+            </nav>
+          </div>
+        ) : null}
+      </div>
     </header>
   )
 }

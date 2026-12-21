@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Outfit", sans-serif;
-  --font-display: "Fraunces", "Times New Roman", serif;
-  --color-ink: #1c1712;
-  --color-cream: #f4efe6;
-  --color-paper: #ebe3d4;
-  --color-foam: #fbf7f1;
-  --color-brass: #a67c42;
-  --color-brass-deep: #7a5528;
-  --color-saffron: #c4622d;
-  --color-clay: #8c3a24;
-  --color-moss: #24352c;
-  --color-moss-soft: #3e5a48;
-  --color-line: #e3d9c8;
+  --font-sans: "Outfit", "Noto Sans Kannada", sans-serif;
+  --font-display: "Fraunces", "Noto Serif Kannada", "Times New Roman", serif;
+  --color-ink: #850E06;
+  --color-cream: #FEF102;
+  --color-paper: #f6f1ee;
+  --color-foam: #ffffff;
+  --color-brass: #850E06;
+  --color-brass-deep: #6B0B05;
+  --color-saffron: #C45A12;
+  --color-clay: #850E06;
+  --color-moss: #3D4A12;
+  --color-moss-soft: #5C6B22;
+  --color-line: #eadfdb;
 }
 
 html,
@@ -24,9 +24,10 @@ body,
 
 body {
   margin: 0;
-  background: #f4efe6;
-  color: #1c1712;
-  font-family: "Outfit", sans-serif;
+  overflow-x: hidden;
+  background: #fbf7f5;
+  color: #850E06;
+  font-family: "Outfit", "Noto Sans Kannada", sans-serif;
   font-weight: 400;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -34,12 +35,12 @@ body {
 }
 
 ::selection {
-  background: #e4c27a;
-  color: #1c1712;
+  background: #850E06;
+  color: #FEF102;
 }
 
 :focus-visible {
-  outline: 2px solid #a67c42;
+  outline: 2px solid #850E06;
   outline-offset: 3px;
 }
 
@@ -57,9 +58,10 @@ select {
   top: 1rem;
   z-index: 60;
   transform: translateY(-200%);
-  background: #1c1712;
-  color: #f4efe6;
+  background: #850E06;
+  color: #FEF102;
   padding: 0.5rem 0.8rem;
+  border-radius: 999px;
 }
 
 .skip:focus {
@@ -83,19 +85,47 @@ select {
   margin-inline: auto;
 }
 
+.mobile-only {
+  display: none;
+}
+
+.desk-only {
+  display: block;
+}
+
 .display {
-  font-family: "Fraunces", "Times New Roman", serif;
+  font-family: "Fraunces", "Noto Serif Kannada", "Times New Roman", serif;
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 0.96;
+}
+
+.kn {
+  font-family: "Noto Sans Kannada", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.display .kn,
+h1 .kn,
+h2 .kn,
+h3 .kn {
+  font-family: "Noto Serif Kannada", serif;
+  letter-spacing: 0;
+  line-height: 1.35;
 }
 
 .eyebrow {
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #7a5528;
+  color: #850E06;
   font-weight: 500;
+}
+
+.bg-ink .eyebrow,
+footer .eyebrow {
+  color: #FEF102;
 }
 
 .btn {
@@ -104,10 +134,11 @@ select {
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.85rem;
-  padding: 0.75rem 1.25rem;
+  padding: 0.75rem 1.35rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  border-radius: 999px;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
   cursor: pointer;
 }
 
@@ -126,46 +157,50 @@ select {
 }
 
 .btn-solid {
-  background: #1c1712;
-  color: #f4efe6;
+  background: #850E06;
+  color: #FEF102;
+  box-shadow: 0 10px 24px rgba(133, 14, 6, 0.18);
 }
 
 .btn-solid:hover {
-  background: #3a2c22;
+  background: #6B0B05;
 }
 
 .btn-line {
-  background: transparent;
-  color: #1c1712;
-  box-shadow: inset 0 0 0 1px rgba(28, 23, 18, 0.28);
+  background: #ffffff;
+  color: #850E06;
+  box-shadow: inset 0 0 0 1px rgba(133, 14, 6, 0.18), 0 8px 20px rgba(133, 14, 6, 0.05);
 }
 
 .btn-line:hover {
-  background: rgba(28, 23, 18, 0.04);
+  background: #fff7f5;
 }
 
 .btn-brass {
-  background: #a67c42;
-  color: #1c1712;
+  background: #FEF102;
+  color: #850E06;
+  box-shadow: 0 10px 24px rgba(254, 241, 2, 0.28);
 }
 
 .btn-brass:hover {
-  background: #c49655;
+  background: #FFF56A;
 }
 
 .field {
   width: 100%;
-  background: #fbf7f1;
-  border: 1px solid #e3d9c8;
-  padding: 0.8rem 0.9rem;
-  color: #1c1712;
-  border-radius: 0;
+  background: #ffffff;
+  border: 1px solid #eadfdb;
+  padding: 0.85rem 1rem;
+  color: #850E06;
+  border-radius: 1rem;
   font: inherit;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .field:focus {
   outline: none;
-  border-color: #a67c42;
+  border-color: #850E06;
+  box-shadow: 0 0 0 4px rgba(133, 14, 6, 0.08);
 }
 
 textarea.field {
@@ -173,12 +208,53 @@ textarea.field {
   resize: vertical;
 }
 
+.panel {
+  background: #ffffff;
+  border-radius: 1.35rem;
+  box-shadow: 0 14px 40px rgba(133, 14, 6, 0.07);
+}
+
+.chip {
+  border-radius: 999px;
+}
+
 .card {
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  overflow: hidden;
+  border-radius: 1.35rem;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(133, 14, 6, 0.07);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease;
 }
 
 .card:hover {
   transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(133, 14, 6, 0.1);
+}
+
+.admin-shell .field {
+  padding: 0.62rem 0.8rem;
+  border-radius: 0.85rem;
+  font-size: 0.92rem;
+}
+
+.admin-shell textarea.field {
+  min-height: 84px;
+}
+
+.admin-shell .btn {
+  min-height: 2.4rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.admin-shell .panel {
+  border-radius: 1.1rem;
+  box-shadow: 0 8px 22px rgba(133, 14, 6, 0.06);
+}
+
+.admin-shell .sheet th,
+.admin-shell .sheet td {
+  padding: 0.55rem 0.5rem;
 }
 
 .sheet {
@@ -191,16 +267,16 @@ textarea.field {
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #7a5528;
+  color: #850E06;
   font-weight: 500;
   padding: 0.75rem 0.65rem;
-  border-bottom: 1px solid #e3d9c8;
+  border-bottom: 1px solid #eadfdb;
   white-space: nowrap;
 }
 
 .sheet td {
   padding: 0.9rem 0.65rem;
-  border-bottom: 1px solid #e3d9c8;
+  border-bottom: 1px solid #eadfdb;
   vertical-align: middle;
 }
 
@@ -239,6 +315,57 @@ input[type="number"]::-webkit-inner-spin-button {
 input[type="number"] {
   appearance: textfield;
   -moz-appearance: textfield;
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    width: min(1120px, calc(100% - 1.5rem));
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  .desk-only {
+    display: none;
+  }
+
+  .display {
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.16em;
+  }
+
+  .btn {
+    min-height: 2.75rem;
+  }
+
+  .field,
+  select.field,
+  textarea.field {
+    font-size: 16px;
+  }
+
+  textarea.field {
+    min-height: 108px;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .mill-stage {
+    display: none !important;
+  }
+}
+
+@media (max-width: 899px) {
+  .mill-stage {
+    display: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

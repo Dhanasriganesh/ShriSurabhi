@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeader from '../ui/PageHeader'
 import Field from '../ui/Field'
+import Bi from '../ui/Bi'
 import StatusPill from '../ui/StatusPill'
 import { useAuth } from '../../context/AuthContext'
 import { useOrderList } from '../../services/hooks'
@@ -15,7 +16,7 @@ export default function Account() {
   const [phone, setPhone] = useState(profile?.phone || '')
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
-  useTitle('Account · Shri Surabhi Flours')
+  useTitle('Account · Shri Surabhi Products')
 
   async function onSave(event) {
     event.preventDefault()
@@ -23,40 +24,50 @@ export default function Account() {
     setMessage('')
     try {
       await updateAccount({ name, phone })
-      setMessage('Saved.')
+      setMessage('Saved. / ಉಳಿಸಲಾಗಿದೆ.')
     } catch (err) {
       setError(err.message)
     }
   }
 
+  const first = profile?.name?.split(' ')[0] || 'there'
+
   return (
-    <div className="pb-20">
-      <PageHeader eyebrow="Account" title={`Hello, ${profile?.name?.split(' ')[0] || 'there'}.`} lede={profile?.email} />
-      <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-        <form className="grid h-fit gap-4 border border-line bg-foam p-6" onSubmit={onSave}>
-          <Field label="Name">
+    <div className="pb-8 md:pb-20">
+      <PageHeader
+        eyebrow="Account"
+        eyebrowKn="ಖಾತೆ"
+        title={`Hello, ${first}.`}
+        titleKn={`ನಮಸ್ಕಾರ, ${first}.`}
+        lede={profile?.email}
+      />
+      <div className="wrap grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+        <form className="panel grid h-fit gap-4 p-4 md:p-6" onSubmit={onSave}>
+          <Field label="Name" labelKn="ಹೆಸರು">
             <input className="field" value={name} onChange={(event) => setName(event.target.value)} />
           </Field>
-          <Field label="Phone">
+          <Field label="Phone" labelKn="ಫೋನ್">
             <input className="field" value={phone} onChange={(event) => setPhone(event.target.value)} />
           </Field>
           {error ? <p className="text-sm text-clay">{error}</p> : null}
           {message ? <p className="text-sm text-moss">{message}</p> : null}
           <div className="flex gap-3">
-            <button className="btn btn-solid" type="submit">Save</button>
-            <button className="btn btn-line" type="button" onClick={signOut}>Sign out</button>
+            <button className="btn btn-solid" type="submit"><Bi en="Save" kn="ಉಳಿಸಿ" /></button>
+            <button className="btn btn-line" type="button" onClick={signOut}><Bi en="Sign out" kn="ಹೊರಬನ್ನಿ" /></button>
           </div>
         </form>
         <div>
-          <h2 className="display text-4xl">Orders</h2>
-          {loading ? <p className="mt-4 text-ink/60">Opening the order book…</p> : null}
-          {!loading && orders.length === 0 ? <p className="mt-4 text-ink/60">No orders yet. The shelf is open.</p> : null}
-          <ul className="mt-4 divide-y divide-line border-y border-line">
+          <h2 className="display text-3xl md:text-4xl">Orders</h2>
+          <p className="kn mt-1 text-xl md:text-2xl">ಆರ್ಡರ್‌ಗಳು</p>
+          {loading ? <p className="mt-4 text-ink/60">Opening the order book… <span className="kn block">ಆರ್ಡರ್ ಪುಸ್ತಕ ತೆರೆಯಲಾಗುತ್ತಿದೆ…</span></p> : null}
+          {!loading && orders.length === 0 ? <p className="mt-4 text-ink/60">No orders yet. The shelf is open. <span className="kn block">ಇನ್ನೂ ಆರ್ಡರ್ ಇಲ್ಲ. ಕಪಾಟು ತೆರೆದಿದೆ.</span></p> : null}
+          <ul className="panel mt-4 divide-y divide-line px-4">
             {orders.map((order) => (
               <li key={order.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <div>
-                  <Link to={`/order/${order.id}`} className="font-display text-2xl hover:text-brass-deep">{order.id}</Link>
+                  <Link to={`/order/${order.id}`} className="font-display text-xl hover:text-ink md:text-2xl">{order.id}</Link>
                   <p className="text-sm text-ink/55">{formatDate(order.createdAt)} · {order.items?.length || 0} lines</p>
+                  <p className="kn text-sm text-ink/55">{order.items?.length || 0} ಸಾಲುಗಳು</p>
                 </div>
                 <div className="text-right">
                   <StatusPill status={order.status} />

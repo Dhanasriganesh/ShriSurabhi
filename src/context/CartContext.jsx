@@ -37,13 +37,13 @@ export function CartProvider({ children }) {
       const kg = Number(packKg)
       const count = Number(qty)
       if (!product || product.active === false) {
-        toast('This flour is not on the mill right now.')
+        toast('This product is not on the mill right now. / ಈ ಉತ್ಪನ್ನ ಈಗ ಗಿರಣಿಯಲ್ಲಿ ಇಲ್ಲ.')
         return false
       }
       const prev = itemsRef.current
       const nextUsed = usedKg(prev, product.id) + kg * count
       if (nextUsed > Number(product.stockKg)) {
-        toast(`Only ${product.stockKg} kg of ${product.name} is left.`)
+        toast(`Only ${product.stockKg} kg of ${product.name} is left. / ${product.nameKn || product.name} ${product.stockKg} ಕೆಜಿ ಮಾತ್ರ ಉಳಿದಿದೆ.`)
         return false
       }
       const idx = prev.findIndex((item) => item.productId === product.id && item.packKg === kg)
@@ -52,7 +52,7 @@ export function CartProvider({ children }) {
         : [...prev, { productId: product.id, packKg: kg, qty: count }]
       itemsRef.current = next
       setItems(next)
-      toast(`${product.name}, ${kg} kg added.`)
+      toast(`${product.name}, ${kg} kg added. / ${product.nameKn || product.name}, ${kg} ಕೆಜಿ ಸೇರಿಸಲಾಗಿದೆ.`)
       return true
     }
 
@@ -62,7 +62,7 @@ export function CartProvider({ children }) {
       const prev = itemsRef.current
       const others = usedKg(prev.filter((item) => !(item.productId === productId && item.packKg === packKg)), productId)
       if (product && others + packKg * count > Number(product.stockKg)) {
-        toast(`Only ${product.stockKg} kg of ${product.name} is left.`)
+        toast(`Only ${product.stockKg} kg of ${product.name} is left. / ${product.nameKn || product.name} ${product.stockKg} ಕೆಜಿ ಮಾತ್ರ ಉಳಿದಿದೆ.`)
         return
       }
       const next = prev.map((item) => (

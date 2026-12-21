@@ -602,6 +602,7 @@ function MillScene() {
 }
 
 export default function FlourMill() {
+  if (typeof window !== 'undefined' && window.innerWidth < 900) return null
   return (
     <div className="mill-stage pointer-events-none fixed inset-0 z-0" aria-hidden="true">
       <Canvas

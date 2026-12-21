@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Field from '../ui/Field'
+import Bi from '../ui/Bi'
+import Logo from '../ui/Logo'
 import { useAuth } from '../../context/AuthContext'
 import { firebaseReady } from '../../firebase/config'
 import { DEMO_ADMIN } from '../../data/brand'
@@ -16,7 +18,7 @@ export default function Login() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
-  useTitle('Sign in · Shri Surabhi Flours')
+  useTitle('Sign in · Shri Surabhi Products')
 
   if (!loading && profile) return <Navigate to={from} replace />
 
@@ -40,39 +42,49 @@ export default function Login() {
     setNotice('')
     try {
       await resetPassword(email)
-      setNotice('A reset link is on its way to that email.')
+      setNotice('A reset link is on its way to that email. / ಆ ಇಮೇಲ್‌ಗೆ ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ಹೋಗುತ್ತಿದೆ.')
     } catch (err) {
       setError(err.message)
     }
   }
 
   return (
-    <div className="pb-20 pt-28">
-      <div className="wrap grid items-center gap-12 md:grid-cols-2">
+    <div className="pb-8 pt-24 md:pb-20 md:pt-40">
+      <div className="wrap grid items-center gap-6 md:grid-cols-2 md:gap-12">
         <div>
-          <p className="eyebrow">Your account</p>
-          <h1 className="display mt-3 text-5xl md:text-6xl">Sign in to the mill.</h1>
-          <p className="mt-4 max-w-md text-lg text-ink/70">Orders, reorders, and the admin desk all start here.</p>
+          <div className="hidden md:block">
+            <Logo size="hero" />
+          </div>
+          <p className="eyebrow md:mt-6">Your account</p>
+          <p className="kn mt-1 text-sm">ನಿಮ್ಮ ಖಾತೆ</p>
+          <h1 className="display mt-2 text-[2.15rem] md:mt-3 md:text-6xl">Sign in to the mill.</h1>
+          <p className="kn mt-2 text-xl md:mt-3 md:text-3xl">ಗಿರಣಿಗೆ ಪ್ರವೇಶಿಸಿ.</p>
+          <p className="mt-4 hidden max-w-md text-lg text-ink/70 md:block">Orders, reorders, and the admin desk all start here.</p>
+          <p className="kn mt-2 hidden max-w-md text-ink/70 md:block">ಆರ್ಡರ್, ಮರು ಆರ್ಡರ್ ಮತ್ತು ನಿರ್ವಾಹಕ ಕಚೇರಿ ಇಲ್ಲಿಂದಲೇ ಶುರು.</p>
         </div>
-        <form className="grid gap-4 border border-line bg-foam p-6 md:p-8" onSubmit={onSubmit}>
-          <Field label="Email">
+        <form className="panel grid gap-4 p-4 md:p-8" onSubmit={onSubmit}>
+          <Field label="Email" labelKn="ಇಮೇಲ್">
             <input className="field" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required autoComplete="email" />
           </Field>
-          <Field label="Password">
+          <Field label="Password" labelKn="ಪಾಸ್‌ವರ್ಡ್">
             <input className="field" type="password" value={password} onChange={(event) => setPassword(event.target.value)} required autoComplete="current-password" />
           </Field>
           {error ? <p className="text-sm text-clay" role="alert">{error}</p> : null}
           {notice ? <p className="text-sm text-moss">{notice}</p> : null}
-          <button className="btn btn-solid" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+          <button className="btn btn-solid" type="submit" disabled={busy}>
+            {busy ? <Bi en="Signing in…" kn="ಪ್ರವೇಶಿಸಲಾಗುತ್ತಿದೆ…" /> : <Bi en="Sign in" kn="ಪ್ರವೇಶಿಸಿ" />}
+          </button>
           <button className="text-left text-sm text-ink/60 underline underline-offset-4" type="button" onClick={onReset}>
-            Forgot password
+            <Bi en="Forgot password" kn="ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದ್ದೀರಾ" />
           </button>
           <p className="text-sm text-ink/70">
-            New here? <Link to="/register" state={{ from }} className="text-brass-deep underline underline-offset-4">Create an account</Link>
+            New here? <Link to="/register" state={{ from }} className="text-ink underline underline-offset-4">Create an account</Link>
+            <span className="kn mt-1 block">ಹೊಸಬರೇ? <Link to="/register" state={{ from }} className="underline underline-offset-4">ಖಾತೆ ತೆರೆಯಿರಿ</Link></span>
           </p>
           {!firebaseReady ? (
-            <p className="border border-line bg-cream p-3 text-sm text-ink/70">
+            <p className="rounded-2xl bg-paper p-3 text-sm text-ink/70">
               This browser is standing in until Firebase is connected. Mill admin: {DEMO_ADMIN.email} · {DEMO_ADMIN.password}
+              <span className="kn mt-1 block">ಫೈರ್‌ಬೇಸ್ ಸಂಪರ್ಕವಾಗುವವರೆಗೆ ಈ ಬ್ರೌಸರ್ ಬದಲಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</span>
             </p>
           ) : null}
         </form>

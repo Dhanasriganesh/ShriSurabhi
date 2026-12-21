@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import AdminHead from './AdminHead'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { useCustomers } from '../../services/hooks'
@@ -18,7 +19,7 @@ export default function AdminCustomers() {
     setBusy(person.uid)
     try {
       await setUserRole(person.uid, role)
-      toast(role === 'admin' ? `${person.name} can use the desk.` : `${person.name} is a customer again.`)
+      toast(role === 'admin' ? `${person.name} can use the desk. / ${person.name} ಕಚೇರಿ ಬಳಸಬಹುದು.` : `${person.name} is a customer again. / ${person.name} ಮತ್ತೆ ಗ್ರಾಹಕ.`)
     } catch (error) {
       toast(friendlyError(error))
     } finally {
@@ -28,17 +29,41 @@ export default function AdminCustomers() {
 
   return (
     <div>
-      <h1 className="display text-5xl">Customers</h1>
-      <p className="mt-2 text-ink/60">People with an account. Admins can run this desk.</p>
-      <div className="mt-6 overflow-x-auto">
+      <AdminHead
+        title="Customers"
+        titleKn="ಗ್ರಾಹಕರು"
+        lede="People with an account. Admins can run this desk."
+        ledeKn="ಖಾತೆ ಇರುವವರು. ನಿರ್ವಾಹಕರು ಈ ಕಚೇರಿ ನಡೆಸಬಹುದು."
+      />
+      {loading ? <p className="mb-3 text-sm text-ink/50">Loading… <span className="kn block">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</span></p> : null}
+
+      <div className="grid gap-2 md:hidden">
+        {customers.map((person) => (
+          <article key={person.uid} className="panel p-3">
+            <p className="text-sm">{person.name}</p>
+            <p className="truncate text-xs text-ink/55">{person.email}</p>
+            <p className="mt-1 text-xs text-ink/50">{person.phone || '—'} · {formatDate(person.createdAt)}</p>
+            <button
+              type="button"
+              className="mt-2 rounded-full bg-paper px-3 py-1.5 text-xs"
+              disabled={busy === person.uid || person.uid === profile?.uid}
+              onClick={() => toggle(person)}
+            >
+              {person.role === 'admin' ? 'Admin · ನಿರ್ವಾಹಕ' : 'Customer · ಗ್ರಾಹಕ'}
+            </button>
+          </article>
+        ))}
+      </div>
+
+      <div className="panel hidden overflow-x-auto p-2 md:block">
         <table className="sheet">
           <thead>
             <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>Since</th>
-              <th>Role</th>
+              <th>Name · ಹೆಸರು</th>
+              <th>Email · ಇಮೇಲ್</th>
+              <th>Phone · ಫೋನ್</th>
+              <th>Since · ಇಂದ</th>
+              <th>Role · ಪಾತ್ರ</th>
             </tr>
           </thead>
           <tbody>
@@ -55,16 +80,15 @@ export default function AdminCustomers() {
                     disabled={busy === person.uid || person.uid === profile?.uid}
                     onClick={() => toggle(person)}
                   >
-                    {person.role === 'admin' ? 'Admin' : 'Customer'}
+                    {person.role === 'admin' ? 'Admin · ನಿರ್ವಾಹಕ' : 'Customer · ಗ್ರಾಹಕ'}
                   </button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-        {loading ? <p className="py-4 text-sm text-ink/50">Loading…</p> : null}
-        {!loading && customers.length === 0 ? <p className="py-4 text-sm text-ink/50">No accounts yet.</p> : null}
       </div>
+      {!loading && customers.length === 0 ? <p className="panel mt-2 px-3 py-4 text-sm text-ink/50">No accounts yet. <span className="kn block">ಇನ್ನೂ ಖಾತೆಗಳಿಲ್ಲ.</span></p> : null}
     </div>
   )
 }

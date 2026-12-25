@@ -49,7 +49,7 @@ export default function About() {
             ಮನೆಗಳು ಕೆಜಿಯಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡುತ್ತವೆ. 50 ಕೆಜಿಗಿಂತ ಹೆಚ್ಚು ಬೇಕಾದ ಅಂಗಡಿ ಮತ್ತು ಅಡುಗೆಮನೆಗಳು ಧಾನ್ಯ, ತೂಕ ಮತ್ತು ಊರನ್ನು ಬರೆದು ಗಿರಣಿ ಕಚೇರಿಗೆ ಕಳುಹಿಸಬಹುದು.
           </p>
         </div>
-        <aside className="panel p-4 md:p-6">
+        <aside className="panel p-3.5 md:p-6">
           <p className="eyebrow">A sack, in order</p>
           <p className="kn mt-1 text-sm">ಚೀಲ, ಕ್ರಮವಾಗಿ</p>
           <ol className="mt-4 space-y-4 text-sm leading-relaxed text-ink/75">
@@ -63,15 +63,15 @@ export default function About() {
       <div className="wrap mt-8 grid grid-cols-2 gap-2 md:mt-16 md:grid-cols-2 md:gap-5">
         {promises.map((item) => (
           <article key={item.title} className="panel p-3 md:p-6">
-            <h2 className="font-display text-xl md:text-3xl">{item.title}</h2>
-            <p className="kn mt-1 text-sm md:text-xl">{item.titleKn}</p>
+            <h2 className="display text-[1.2rem] md:text-3xl">{item.title}</h2>
+            <p className="kn mt-1 text-xs md:text-xl">{item.titleKn}</p>
             <p className="mt-3 hidden text-ink/70 md:block">{item.copy}</p>
             <p className="kn mt-2 hidden text-ink/70 md:block">{item.copyKn}</p>
           </article>
         ))}
       </div>
-      <div className="wrap mt-8 rounded-[1.5rem] bg-ink px-4 py-6 text-cream md:mt-16 md:px-10 md:py-10">
-        <h2 className="display text-3xl md:text-5xl">Ask the mill directly.</h2>
+      <div className="wrap mt-6 rounded-[1.05rem] bg-ink px-3.5 py-4 text-cream md:mt-16 md:rounded-[1.2rem] md:px-10 md:py-10">
+        <h2 className="display text-[1.55rem] md:text-5xl">Ask the mill directly.</h2>
         <p className="kn mt-2 text-xl md:text-2xl">ಗಿರಣಿಯನ್ನು ನೇರವಾಗಿ ಕೇಳಿ.</p>
         <p className="mt-3 hidden max-w-lg text-cream/80 md:block">Orders, wholesale, or a question about which flour belongs in the dough.</p>
         <p className="kn mt-2 hidden max-w-lg text-cream/80 md:block">ಆರ್ಡರ್, ಸಗಟು, ಅಥವಾ ಹಿಟ್ಟಿಗೆ ಯಾವ ಹಿಟ್ಟು ಸರಿ ಎಂಬ ಪ್ರಶ್ನೆ.</p>

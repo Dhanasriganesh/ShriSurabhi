@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import ProductCard from '../product/ProductCard'
 import PageHeader from '../ui/PageHeader'
@@ -10,10 +10,15 @@ import { useTitle } from '../../lib/useTitle'
 export default function Products() {
   const { products, loading } = useCatalog()
   const [params] = useSearchParams()
-  const [family, setFamily] = useState('all')
+  const [family, setFamily] = useState(params.get('family') || 'all')
   const [query, setQuery] = useState(params.get('q') || '')
   const [sort, setSort] = useState('shelf')
   useTitle('Products · Shri Surabhi Products')
+
+  useEffect(() => {
+    setFamily(params.get('family') || 'all')
+    setQuery(params.get('q') || '')
+  }, [params])
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -42,20 +47,20 @@ export default function Products() {
         ledeKn="ಕಲ್ಲಿನಲ್ಲಿ ಬೀಸಿದ ಹಿಟ್ಟು ಮತ್ತು ಸ್ವಚ್ಛ ಜೋಳ, ನಾವೇ ಪ್ಯಾಕ್ ಮಾಡಿದ್ದು. ಮುಂದಿನ ಪುಟದಲ್ಲಿ ತೂಕ ಆರಿಸಿ, ಅಥವಾ ಇಲ್ಲಿಂದ 1 ಕೆಜಿ ಸೇರಿಸಿ."
       />
       <div className="wrap">
-        <div className="sticky top-[calc(4.7rem+env(safe-area-inset-top))] z-20 -mx-1 flex flex-col gap-3 rounded-[1.25rem] bg-white/90 py-3 shadow-[0_10px_24px_rgba(133,14,6,0.06)] backdrop-blur md:top-[6.6rem] md:flex-row md:items-center md:justify-between md:gap-4 md:px-3 md:py-4">
-          <div className="flex gap-2 overflow-x-auto pb-1">
+        <div className="sticky top-[calc(3.7rem+env(safe-area-inset-top))] z-20 -mx-0.5 flex flex-col gap-2 rounded-[1rem] border border-white/70 bg-white/85 p-2 shadow-[0_8px_20px_rgba(42,22,18,0.05)] backdrop-blur md:top-[6.2rem] md:flex-row md:items-center md:justify-between md:gap-4 md:px-3 md:py-3">
+          <div className="rail-scroll flex gap-1.5 overflow-x-auto pb-0.5">
             {FAMILIES.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setFamily(item.id)}
-                className={`chip shrink-0 px-3 py-2 text-sm ${family === item.id ? 'bg-ink text-cream' : 'bg-white text-ink/70 shadow-sm'}`}
+                className={`chip shrink-0 px-2.5 py-1.5 text-[0.74rem] ${family === item.id ? 'bg-ink text-cream' : 'bg-white text-ink/70'}`}
               >
-                <Bi en={item.label} kn={item.labelKn} knClassName="text-xs" />
+                <Bi en={item.label} kn={item.labelKn} knClassName="text-[0.64rem]" />
               </button>
             ))}
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-1.5">
             <input
               className="field md:w-56"
               value={query}
@@ -63,7 +68,7 @@ export default function Products() {
               placeholder="Search / ಹುಡುಕಿ"
               aria-label="Search products"
             />
-            <select className="field w-[7.5rem] md:w-40" value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort products">
+            <select className="field w-[7.2rem] md:w-40" value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort products">
               <option value="shelf">Order · ಕ್ರಮ</option>
               <option value="price">Price · ಬೆಲೆ</option>
               <option value="name">Name · ಹೆಸರು</option>
@@ -72,16 +77,16 @@ export default function Products() {
         </div>
 
         {loading ? (
-          <div className="mt-4 grid grid-cols-2 gap-2 md:mt-8 md:gap-5 lg:grid-cols-4">
-            {Array.from({ length: 8 }).map((_, index) => <div key={index} className="h-52 animate-pulse rounded-[1.35rem] bg-paper md:h-72" />)}
+          <div className="mt-3 grid grid-cols-2 gap-2 md:mt-8 md:gap-5 lg:grid-cols-4">
+            {Array.from({ length: 8 }).map((_, index) => <div key={index} className="h-48 animate-pulse rounded-[1.05rem] bg-paper md:h-72" />)}
           </div>
         ) : list.length === 0 ? (
-          <p className="mt-10 text-ink/60 md:mt-16">
+          <p className="mt-8 text-ink/60 md:mt-16">
             Nothing matches that.
             <span className="kn mt-1 block">ಏನೂ ಸಿಗಲಿಲ್ಲ.</span>
           </p>
         ) : (
-          <div className="mt-4 grid grid-cols-2 gap-2 md:mt-8 md:gap-5 lg:grid-cols-4">
+          <div className="mt-3 grid grid-cols-2 gap-2 md:mt-8 md:gap-5 lg:grid-cols-4">
             {list.map((product) => <ProductCard key={product.id} product={product} />)}
           </div>
         )}

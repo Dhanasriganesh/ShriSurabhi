@@ -41,15 +41,39 @@ export function loadStoredProducts() {
   return Array.isArray(saved) ? saved : null
 }
 
+export function saveStoredProducts(list) {
+  writeJson(KEYS.products, list)
+  emitLocal('products')
+}
+
+export async function markCataloguePublished() {
+  if (!firebaseReady) return
+  await setDoc(doc(db, 'settings', 'catalogue'), { published: true, updatedAt: Date.now() }, { merge: true })
+}
+
+export async function catalogueIsPublished() {
+  if (!firebaseReady) return false
+  const snap = await getDoc(doc(db, 'settings', 'catalogue'))
+  return Boolean(snap.exists() && snap.data()?.published)
+}
+
 export function watchProducts(onData) {
   if (!firebaseReady) return () => {}
   return onSnapshot(
     collection(db, 'products'),
-    (snap) => {
-      if (snap.empty) onData([], { preview: true })
-      else onData(snap.docs.map((item) => asProduct(item.data(), item.id)).sort((a, b) => (a.sort || 99) - (b.sort || 99)), { preview: false })
+    async (snap) => {
+      if (!snap.empty) {
+        onData(snap.docs.map((item) => asProduct(item.data(), item.id)).sort((a, b) => (a.sort || 99) - (b.sort || 99)), { preview: false })
+        return
+      }
+      try {
+        const published = await catalogueIsPublished()
+        onData([], { preview: !published })
+      } catch (error) {
+        onData(null, { error })
+      }
     },
-    (error) => onData([], { preview: true, error }),
+    (error) => onData(null, { error }),
   )
 }
 

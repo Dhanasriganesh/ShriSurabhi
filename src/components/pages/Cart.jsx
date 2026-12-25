@@ -35,29 +35,29 @@ export default function Cart() {
         ledeKn="ತೂಕವನ್ನು ಗಿರಣಿಯಲ್ಲಿ ಪ್ಯಾಕ್ ಮಾಡಲಾಗುತ್ತದೆ. ವಿತರಣೆಯನ್ನು ಕಚೇರಿ ದೃಢಪಡಿಸುತ್ತದೆ, ಪಾವತಿ ವಿತರಣೆಯ ವೇಳೆ."
       />
       {lines.length === 0 ? (
-        <div className="wrap panel p-6">
+        <div className="wrap panel p-4 md:p-6">
           <p className="text-ink/70">The cart is empty.</p>
           <p className="kn mt-1 text-ink/70">ಬುಟ್ಟಿ ಖಾಲಿ ಇದೆ.</p>
-          <Link to="/flours" className="btn btn-solid mt-6"><Bi en="Browse products" kn="ಉತ್ಪನ್ನಗಳನ್ನು ನೋಡಿ" /></Link>
+          <Link to="/flours" className="btn btn-solid mt-4"><Bi en="Browse products" kn="ಉತ್ಪನ್ನಗಳನ್ನು ನೋಡಿ" /></Link>
         </div>
       ) : (
         <div className="wrap grid gap-6 lg:grid-cols-[1.4fr_0.8fr] lg:gap-10">
           <ul className="grid gap-3">
             {lines.map((line) => (
-              <li key={`${line.productId}-${line.packKg}`} className="panel flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between md:gap-4 md:p-4">
-                <div className="flex items-center gap-3 md:gap-4">
+              <li key={`${line.productId}-${line.packKg}`} className="panel flex flex-col gap-2.5 p-2.5 sm:flex-row sm:items-center sm:justify-between md:gap-4 md:p-4">
+                <div className="flex items-center gap-2.5 md:gap-4">
                   {line.product ? (
-                    <div className="grid h-16 w-14 place-items-center rounded-2xl bg-paper md:h-20 md:w-16">
-                      <ProductVisual product={line.product} className="h-16 w-14 md:h-20 md:w-16" markClassName="h-14 md:h-16" />
+                    <div className="grid h-14 w-12 place-items-center rounded-[0.8rem] bg-paper md:h-20 md:w-16">
+                      <ProductVisual product={line.product} className="h-14 w-12 md:h-20 md:w-16" markClassName="h-12 md:h-16" />
                     </div>
                   ) : null}
                   <div>
-                    <h2 className="font-display text-xl md:text-3xl">{line.product?.name || 'No longer milled'}</h2>
-                    {line.product?.nameKn ? <p className="kn text-sm md:text-lg">{line.product.nameKn}</p> : <p className="kn text-sm md:text-lg">ಇನ್ನು ಬೀಸುವುದಿಲ್ಲ</p>}
-                    <p className="mt-1 text-sm text-ink/60">{line.packKg} kg · {line.product ? inr(line.price) : '—'}</p>
+                    <h2 className="text-[0.95rem] font-semibold md:font-display md:text-3xl md:font-normal">{line.product?.name || 'No longer milled'}</h2>
+                    {line.product?.nameKn ? <p className="kn text-xs md:text-lg">{line.product.nameKn}</p> : <p className="kn text-xs md:text-lg">ಇನ್ನು ಬೀಸುವುದಿಲ್ಲ</p>}
+                    <p className="mt-0.5 text-xs text-ink/60 md:text-sm">{line.packKg} kg · {line.product ? inr(line.price) : '—'}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 md:gap-4">
+                <div className="flex items-center gap-2 md:gap-4">
                   {line.product ? (
                     <Qty
                       value={line.qty}
@@ -65,15 +65,15 @@ export default function Cart() {
                       max={Math.max(1, Math.floor(Number(line.product.stockKg) / line.packKg))}
                     />
                   ) : null}
-                  <p className="min-w-16 text-right">{inr(line.total)}</p>
-                  <button type="button" className="rounded-full bg-paper px-3 py-2 text-sm text-ink/70" onClick={() => removeItem(line.productId, line.packKg)}>
-                    <Bi en="Remove" kn="ತೆಗೆದುಹಾಕಿ" knClassName="text-xs" />
+                  <p className="min-w-14 text-right text-sm font-semibold">{inr(line.total)}</p>
+                  <button type="button" className="rounded-lg bg-paper px-2.5 py-1.5 text-xs text-ink/70" onClick={() => removeItem(line.productId, line.packKg)}>
+                    <Bi en="Remove" kn="ತೆಗೆದುಹಾಕಿ" knClassName="text-[0.65rem]" />
                   </button>
                 </div>
               </li>
             ))}
           </ul>
-          <aside className="panel h-fit p-4 md:p-6">
+          <aside className="panel h-fit p-3.5 md:p-6">
             <p className="flex justify-between text-sm"><span>Product total</span><span>{inr(subtotal)}</span></p>
             <p className="kn mt-1 text-sm text-ink/70">ಉತ್ಪನ್ನದ ಒಟ್ಟು</p>
             <p className="mt-3 hidden text-sm text-ink/60 md:block">Payment on delivery, in cash or by UPI once we confirm the order.</p>

@@ -9,18 +9,18 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative z-10 mt-10 px-3 pb-[calc(5.4rem+env(safe-area-inset-bottom))] md:mt-16 md:px-4 md:pb-4">
-      <div className="overflow-hidden rounded-[1.6rem] bg-ink text-cream shadow-[0_18px_40px_rgba(133,14,6,0.16)]">
-        <div className="wrap py-8 md:hidden">
+    <footer className="relative z-10 mt-8 px-3 pb-[calc(4.8rem+env(safe-area-inset-bottom))] md:mt-16 md:px-4 md:pb-4">
+      <div className="overflow-hidden rounded-[1.05rem] bg-ink text-cream shadow-[0_14px_30px_rgba(122,18,12,0.14)] md:rounded-[1.2rem]">
+        <div className="wrap py-5 md:hidden">
           <Logo light size="footer" />
-          <p className="kn mt-3 text-sm text-cream">ಶ್ರೀ ಸುರಭಿ ಭರವಸೆಯ ಪ್ರತೀಕ</p>
-          <div className="mt-4 flex flex-wrap gap-2 text-sm text-cream/90">
-            <Link to="/mill" className="rounded-full bg-cream/10 px-3 py-1.5">Mill · ಗಿರಣಿ</Link>
-            <Link to="/contact" className="rounded-full bg-cream/10 px-3 py-1.5">Contact · ಸಂಪರ್ಕ</Link>
-            {settings.phone ? <a href={telHref(settings.phone)} className="rounded-full bg-cream/10 px-3 py-1.5">{settings.phone}</a> : null}
-            {settings.phone ? <a href={waHref(settings.phone)} className="rounded-full bg-cream/10 px-3 py-1.5">WhatsApp</a> : null}
+          <p className="kn mt-2 text-xs text-cream">ಶ್ರೀ ಸುರಭಿ ಭರವಸೆಯ ಪ್ರತೀಕ</p>
+          <div className="mt-3 flex flex-wrap gap-1.5 text-[0.72rem] text-cream/90">
+            <Link to="/mill" className="rounded-full bg-cream/10 px-2.5 py-1">Mill · ಗಿರಣಿ</Link>
+            <Link to="/contact" className="rounded-full bg-cream/10 px-2.5 py-1">Contact · ಸಂಪರ್ಕ</Link>
+            {settings.phone ? <a href={telHref(settings.phone)} className="rounded-full bg-cream/10 px-2.5 py-1">{settings.phone}</a> : null}
+            {settings.phone ? <a href={waHref(settings.phone)} className="rounded-full bg-cream/10 px-2.5 py-1">WhatsApp</a> : null}
           </div>
-          <p className="mt-5 text-xs text-cream/60">© {year} Shri Surabhi Products</p>
+          <p className="mt-4 text-[0.68rem] text-cream/60">© {year} Shri Surabhi Products</p>
         </div>
 
         <div className="hidden md:block">

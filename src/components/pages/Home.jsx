@@ -1,11 +1,14 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
 const FlourMill = lazy(() => import('../mill/FlourMill'))
 import ProductCard from '../product/ProductCard'
+import ProductVisual from '../product/ProductVisual'
 import Bi from '../ui/Bi'
 import Logo from '../ui/Logo'
+import { useCart } from '../../context/CartContext'
 import { useCatalog } from '../../context/CatalogContext'
-import { byShelf } from '../../data/catalogue'
+import { byShelf, FAMILIES } from '../../data/catalogue'
+import { inr } from '../../lib/format'
 import { useTitle } from '../../lib/useTitle'
 import { useCompact, useIsMobile } from '../../lib/useMedia'
 
@@ -40,59 +43,157 @@ function Story({ id, kicker, kickerKn, title, titleKn, copy, copyKn, children, h
 }
 
 function CompactHome({ shelf, loading }) {
+  const { addItem } = useCart()
+  const [family, setFamily] = useState('all')
+  const featured = shelf.filter((product) => product.featured !== false).slice(0, 8)
+  const rail = featured.length ? featured : shelf.slice(0, 8)
+  const shown = family === 'all' ? shelf : shelf.filter((product) => product.family === family)
+
   return (
-    <div className="pt-[calc(4.7rem+env(safe-area-inset-top))]">
-      <section className="px-3 pb-6 pt-6">
-        <p className="eyebrow">Stone-ground</p>
-        <p className="kn mt-1 text-sm">ಕಲ್ಲಿನಲ್ಲಿ ಬೀಸಿದ</p>
-        <h1 className="display mt-2 text-[2.35rem]">Flour from our stones.</h1>
-        <p className="kn mt-2 text-[1.35rem]">ನಮ್ಮ ಕಲ್ಲುಗಳಿಂದ ಹಿಟ್ಟು.</p>
-        <Link to="/flours" className="btn btn-solid mt-5 w-full">
-          <Bi en="Shop products" kn="ಉತ್ಪನ್ನಗಳನ್ನು ಖರೀದಿಸಿ" />
+    <div className="home-mobile">
+      <section className="px-4 pt-3">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="kicker">Stone-ground · ಕಲ್ಲಿನಲ್ಲಿ ಬೀಸಿದ</p>
+            <h1 className="display mt-2 text-[2.05rem] leading-[0.94]">Flour from our stones.</h1>
+            <p className="kn mt-1.5 text-[0.98rem] text-ink/80">ನಮ್ಮ ಕಲ್ಲುಗಳಿಂದ ಹಿಟ್ಟು.</p>
+          </div>
+          <Logo size="mark" />
+        </div>
+        <div className="mt-3 flex gap-2">
+          <Link to="/flours" className="btn btn-solid flex-1">
+            <Bi en="Shop flours" kn="ಹಿಟ್ಟು ನೋಡಿ" />
+          </Link>
+          <Link to="/mill" className="btn btn-line flex-1">
+            <Bi en="The mill" kn="ಗಿರಣಿ" />
+          </Link>
+        </div>
+        <Link to="/flours" className="search-pill mt-3">
+          <span aria-hidden="true">⌕</span>
+          <span>Search wheat, ragi, jowar · ಹುಡುಕಿ</span>
         </Link>
       </section>
 
-      <section className="px-3 pb-8">
-        <div className="mb-3 flex items-end justify-between gap-3">
-          <div>
-            <h2 className="display text-[1.7rem]">The shelf</h2>
-            <p className="kn text-base">ಕಪಾಟು</p>
-          </div>
-          <Link to="/flours" className="text-xs text-ink underline underline-offset-4">
-            <Bi en="All" kn="ಎಲ್ಲಾ" knClassName="text-[0.65rem]" />
-          </Link>
-        </div>
+      <section className="mt-4 px-4">
         {loading ? (
-          <div className="grid grid-cols-2 gap-2">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <div key={index} className="h-52 animate-pulse rounded-[1.35rem] bg-paper" />
+          <div className="snap-rail">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <div key={index} className="h-[4.7rem] w-[4.7rem] shrink-0 animate-pulse rounded-[1.15rem] bg-paper" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-2">
-            {shelf.map((product) => <ProductCard key={product.id} product={product} />)}
+          <div className="snap-rail">
+            {rail.map((product) => (
+              <Link key={product.id} to={`/flours/${product.slug || product.id}`} className="pack-tile">
+                <span className="well">
+                  <ProductVisual product={product} className="h-12 w-12" markClassName="h-10" />
+                </span>
+                <span className="mt-1.5 block truncate text-[0.68rem] font-medium text-ink">{product.grain || product.name}</span>
+                <span className="kn block truncate text-[0.62rem] text-ink/60">{product.grainKn || product.nameKn}</span>
+              </Link>
+            ))}
           </div>
         )}
       </section>
 
-      <section className="px-3 py-6">
-        <h2 className="display text-[1.7rem]">How it is made</h2>
-        <p className="kn text-base">ಹೇಗೆ ತಯಾರಾಗುತ್ತದೆ</p>
-        <ol className="mt-4 grid grid-cols-2 gap-2">
-          {steps.map((step) => (
-            <li key={step.n} className="panel px-3 py-3">
-              <p className="font-display text-lg text-ink">{step.n}</p>
-              <h3 className="mt-1 text-sm">{step.title}</h3>
-              <p className="kn text-xs">{step.titleKn}</p>
-            </li>
-          ))}
-        </ol>
+      <section className="rail-scroll mt-4 flex gap-1.5 overflow-x-auto px-4 pb-1">
+        {FAMILIES.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setFamily(item.id)}
+            className={`chip shrink-0 px-2.5 py-1.5 text-[0.72rem] ${family === item.id ? 'bg-ink text-cream' : 'bg-white text-ink/75'}`}
+          >
+            <Bi en={item.id === 'all' ? 'All' : item.label} kn={item.id === 'all' ? 'ಎಲ್ಲಾ' : item.labelKn} knClassName="text-[0.62rem]" />
+          </button>
+        ))}
       </section>
 
-      <section className="mx-3 mb-2 rounded-[1.4rem] bg-ink px-4 py-6 text-cream">
-        <h2 className="display text-[1.7rem]">We mill and we sell.</h2>
-        <p className="kn mt-1 text-base">ನಾವೇ ಬೀಸುತ್ತೇವೆ, ನಾವೇ ಮಾರುತ್ತೇವೆ.</p>
-        <Link to="/contact" className="btn btn-brass mt-4 w-full">
+      <section className="mt-4 px-4">
+        <div className="mb-2.5 flex items-end justify-between gap-3">
+          <div>
+            <h2 className="display text-[1.35rem]">Fresh today</h2>
+            <p className="kn text-xs text-ink/65">ಇಂದು ತಾಜಾ</p>
+          </div>
+          <Link to="/flours" className="text-[0.72rem] font-medium text-ink/70">See all · ಎಲ್ಲಾ</Link>
+        </div>
+        {loading ? (
+          <div className="snap-rail">
+            {Array.from({ length: 3 }).map((_, index) => (
+              <div key={index} className="h-40 w-[9.4rem] shrink-0 animate-pulse rounded-[1.05rem] bg-paper" />
+            ))}
+          </div>
+        ) : (
+          <div className="snap-rail">
+            {rail.map((product) => (
+              <article key={product.id} className="card w-[9.5rem] shrink-0 p-2">
+                <Link to={`/flours/${product.slug || product.id}`} className="block">
+                  <div className="flex h-[5.4rem] items-center justify-center rounded-[0.85rem] bg-paper">
+                    <ProductVisual product={product} className="h-[4.8rem] w-full" markClassName="h-14" />
+                  </div>
+                  <p className="mt-2 truncate text-[0.78rem] font-medium">{product.name}</p>
+                  <p className="kn truncate text-[0.68rem] text-ink/65">{product.nameKn}</p>
+                </Link>
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <p className="text-[0.72rem] font-semibold">{inr(product.pricePerKg)}<span className="font-normal text-ink/45"> /kg</span></p>
+                  <button
+                    type="button"
+                    className="btn btn-solid btn-icon"
+                    disabled={Number(product.stockKg) < 1}
+                    aria-label={`Add ${product.name}`}
+                    onClick={() => addItem(product, 1, 1)}
+                  >
+                    +
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="mt-5 px-4">
+        <div className="mb-2.5 flex items-end justify-between">
+          <div>
+            <h2 className="display text-[1.35rem]">The shelf</h2>
+            <p className="kn text-xs text-ink/65">ಕಪಾಟು</p>
+          </div>
+          <p className="text-[0.7rem] text-ink/50">{shown.length} packs</p>
+        </div>
+        {loading ? (
+          <div className="grid grid-cols-2 gap-2">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div key={index} className="h-48 animate-pulse rounded-[1.05rem] bg-paper" />
+            ))}
+          </div>
+        ) : shown.length === 0 ? (
+          <p className="text-sm text-ink/60">Nothing in this grain yet. <span className="kn block">ಈ ಧಾನ್ಯದಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.</span></p>
+        ) : (
+          <div className="grid grid-cols-2 gap-2">
+            {shown.map((product) => <ProductCard key={product.id} product={product} />)}
+          </div>
+        )}
+      </section>
+
+      <section className="mt-5 grid grid-cols-3 gap-1.5 px-4">
+        {[
+          ['01', 'Stone', 'ಕಲ್ಲು'],
+          ['02', 'We mill', 'ನಾವೇ ಬೀಸು'],
+          ['03', 'We sell', 'ನಾವೇ ಮಾರಾಟ'],
+        ].map(([n, en, kn]) => (
+          <div key={en} className="rounded-[0.9rem] border border-line/80 bg-white/80 px-2 py-2.5">
+            <p className="text-[0.62rem] font-semibold tracking-[0.14em] text-ink/40">{n}</p>
+            <p className="mt-1 text-[0.74rem] font-medium">{en}</p>
+            <p className="kn text-[0.64rem] text-ink/65">{kn}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="mx-4 mt-4 overflow-hidden rounded-[1.05rem] bg-ink px-3.5 py-4 text-cream">
+        <p className="text-[0.62rem] uppercase tracking-[0.16em] text-cream/75">Mill desk · ಗಿರಣಿ ಕಚೇರಿ</p>
+        <h2 className="display mt-1.5 text-[1.45rem] text-cream">We mill and we sell.</h2>
+        <p className="kn mt-1 text-xs text-cream/80">ನಾವೇ ಬೀಸುತ್ತೇವೆ, ನಾವೇ ಮಾರುತ್ತೇವೆ.</p>
+        <Link to="/contact" className="btn btn-brass mt-3 w-full">
           <Bi en="Write to the mill" kn="ಗಿರಣಿಗೆ ಬರೆಯಿರಿ" />
         </Link>
       </section>
@@ -202,7 +303,7 @@ export default function Home() {
         />
       </div>
       ) : (
-        <section className="relative z-10 px-6 pb-8 pt-40">
+        <section className="relative z-10 px-6 pb-8 pt-28">
           <div className="wrap">
             <p className="eyebrow">Manufacturers & sellers</p>
             <p className="kn mt-1 text-sm">ತಯಾರಕರು ಮತ್ತು ಮಾರಾಟಗಾರರು</p>

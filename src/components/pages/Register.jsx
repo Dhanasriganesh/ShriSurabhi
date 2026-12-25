@@ -36,17 +36,17 @@ export default function Register() {
   }
 
   return (
-    <div className="pb-8 pt-24 md:pb-20 md:pt-40">
-      <div className="wrap grid items-center gap-6 md:grid-cols-2 md:gap-12">
+    <div className="pb-8 pt-[calc(3.9rem+env(safe-area-inset-top))] md:pb-20 md:pt-40">
+      <div className="wrap grid items-center gap-4 md:grid-cols-2 md:gap-12">
         <div>
           <p className="eyebrow">Your account</p>
-          <p className="kn mt-1 text-sm">ನಿಮ್ಮ ಖಾತೆ</p>
-          <h1 className="display mt-2 text-[2.15rem] md:mt-3 md:text-6xl">Keep a place at the mill.</h1>
-          <p className="kn mt-2 text-xl md:mt-3 md:text-3xl">ಗಿರಣಿಯಲ್ಲಿ ನಿಮ್ಮ ಸ್ಥಳ ಇರಲಿ.</p>
+          <p className="kn mt-0.5 text-xs md:text-sm">ನಿಮ್ಮ ಖಾತೆ</p>
+          <h1 className="display mt-1.5 text-[1.85rem] md:mt-3 md:text-6xl">Keep a place at the mill.</h1>
+          <p className="kn mt-1 text-base md:mt-3 md:text-3xl">ಗಿರಣಿಯಲ್ಲಿ ನಿಮ್ಮ ಸ್ಥಳ ಇರಲಿ.</p>
           <p className="mt-4 hidden max-w-md text-lg text-ink/70 md:block">We'll use this for orders and for the mill desk to reach you.</p>
           <p className="kn mt-2 hidden max-w-md text-ink/70 md:block">ಆರ್ಡರ್‌ಗಳಿಗೆ ಮತ್ತು ಗಿರಣಿ ಕಚೇರಿ ನಿಮ್ಮನ್ನು ತಲುಪಲು ಇದನ್ನು ಬಳಸುತ್ತೇವೆ.</p>
         </div>
-        <form className="panel grid gap-4 p-4 md:p-8" onSubmit={onSubmit}>
+        <form className="panel grid gap-3 p-3.5 md:gap-4 md:p-8" onSubmit={onSubmit}>
           <Field label="Name" labelKn="ಹೆಸರು">
             <input className="field" value={form.name} onChange={(event) => set('name', event.target.value)} required autoComplete="name" />
           </Field>

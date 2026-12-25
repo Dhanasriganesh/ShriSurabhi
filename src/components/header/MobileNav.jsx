@@ -3,10 +3,10 @@ import { useAuth } from '../../context/AuthContext'
 import { useCart } from '../../context/CartContext'
 
 const tabs = [
-  { to: '/', label: 'Home', labelKn: 'ಮುಖಪುಟ', end: true },
-  { to: '/flours', label: 'Shop', labelKn: 'ಅಂಗಡಿ' },
-  { to: '/cart', label: 'Cart', labelKn: 'ಬುಟ್ಟಿ' },
-  { to: '/account', label: 'Account', labelKn: 'ಖಾತೆ', account: true },
+  { to: '/', label: 'Home', labelKn: 'ಮುಖಪುಟ', end: true, icon: '⌂' },
+  { to: '/flours', label: 'Shop', labelKn: 'ಅಂಗಡಿ', icon: '▦' },
+  { to: '/cart', label: 'Cart', labelKn: 'ಬುಟ್ಟಿ', icon: '▢' },
+  { to: '/account', label: 'Account', labelKn: 'ಖಾತೆ', account: true, icon: '○' },
 ]
 
 export default function MobileNav() {
@@ -15,7 +15,7 @@ export default function MobileNav() {
 
   return (
     <nav
-      className="fixed inset-x-3 bottom-[calc(0.65rem+env(safe-area-inset-bottom))] z-40 rounded-[1.6rem] bg-white/95 shadow-[0_16px_40px_rgba(133,14,6,0.14)] backdrop-blur-md md:hidden"
+      className="fixed inset-x-3 bottom-[calc(0.45rem+env(safe-area-inset-bottom))] z-40 rounded-[1.05rem] border border-white/70 bg-white/90 shadow-[0_12px_28px_rgba(42,22,18,0.12)] backdrop-blur-md md:hidden"
       aria-label="Mobile"
     >
       <div className="grid grid-cols-4 px-1 py-1">
@@ -26,12 +26,13 @@ export default function MobileNav() {
               key={tab.to}
               to={to}
               end={tab.end}
-              className={({ isActive }) => `relative flex min-h-12 flex-col items-center justify-center rounded-[1.2rem] px-1 py-2 text-center ${isActive ? 'bg-ink text-cream' : 'text-ink/55'}`}
+              className={({ isActive }) => `relative flex min-h-11 flex-col items-center justify-center rounded-[0.85rem] px-1 py-1.5 text-center ${isActive ? 'bg-ink text-cream' : 'text-ink/55'}`}
             >
-              <span className="text-[0.72rem] font-medium tracking-wide">{tab.label}</span>
-              <span className="kn text-[0.68rem]">{tab.labelKn}</span>
+              <span className="text-[0.78rem] leading-none" aria-hidden="true">{tab.icon}</span>
+              <span className="mt-0.5 text-[0.62rem] font-semibold tracking-wide">{tab.label}</span>
+              <span className="kn text-[0.58rem] leading-tight">{tab.labelKn}</span>
               {tab.to === '/cart' && count > 0 ? (
-                <span className="absolute right-[14%] top-1 grid h-4 min-w-4 place-items-center rounded-full bg-cream px-1 text-[10px] text-ink">
+                <span className="absolute right-[16%] top-0.5 grid h-3.5 min-w-3.5 place-items-center rounded-full bg-cream px-1 text-[9px] text-ink">
                   {count}
                 </span>
               ) : null}

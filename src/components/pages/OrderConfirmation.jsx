@@ -53,12 +53,12 @@ export default function OrderConfirmation() {
   const payKn = order.payment === 'upi' ? 'ಗಿರಣಿ ದೃಢಪಡಿಸಿದ ನಂತರ ಯುಪಿಐ' : 'ವಿತರಣೆಯ ವೇಳೆ ನಗದು'
 
   return (
-    <div className="pb-8 pt-24 md:pb-20 md:pt-40">
+    <div className="pb-8 pt-[calc(3.9rem+env(safe-area-inset-top))] md:pb-20 md:pt-40">
       <div className="wrap max-w-3xl">
         <p className="eyebrow">Order placed</p>
-        <p className="kn mt-1 text-sm">ಆರ್ಡರ್ ಆಗಿದೆ</p>
-        <h1 className="display mt-3 text-4xl md:text-6xl">The mill has {order.id}.</h1>
-        <p className="kn mt-2 text-2xl md:mt-3 md:text-3xl">ಗಿರಣಿಯಲ್ಲಿ {order.id} ಇದೆ.</p>
+        <p className="kn mt-0.5 text-xs md:text-sm">ಆರ್ಡರ್ ಆಗಿದೆ</p>
+        <h1 className="display mt-2 text-[1.85rem] md:mt-3 md:text-6xl">The mill has {order.id}.</h1>
+        <p className="kn mt-1 text-base md:mt-3 md:text-3xl">ಗಿರಣಿಯಲ್ಲಿ {order.id} ಇದೆ.</p>
         <p className="mt-4 hidden text-lg text-ink/70 md:block">
           We'll confirm it, then arrange delivery to {order.shipping?.city}. Payment: {pay}.
         </p>

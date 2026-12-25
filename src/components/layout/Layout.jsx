@@ -17,7 +17,7 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="skip">Skip to content · ವಿಷಯಕ್ಕೆ ಹೋಗಿ</a>
       {!admin ? <Header /> : null}
-      <main id="main" className={`flex-1 ${admin ? '' : 'pb-[calc(5.4rem+env(safe-area-inset-bottom))] md:pb-0'}`}>
+      <main id="main" className={`flex-1 ${admin ? '' : 'pb-[calc(4.7rem+env(safe-area-inset-bottom))] md:pb-0'}`}>
         <Routers />
       </main>
       {!admin ? <Footer /> : null}

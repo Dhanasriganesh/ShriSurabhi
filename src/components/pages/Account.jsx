@@ -42,7 +42,7 @@ export default function Account() {
         lede={profile?.email}
       />
       <div className="wrap grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-        <form className="panel grid h-fit gap-4 p-4 md:p-6" onSubmit={onSave}>
+        <form className="panel grid h-fit gap-3 p-3.5 md:gap-4 md:p-6" onSubmit={onSave}>
           <Field label="Name" labelKn="ಹೆಸರು">
             <input className="field" value={name} onChange={(event) => setName(event.target.value)} />
           </Field>
@@ -57,8 +57,8 @@ export default function Account() {
           </div>
         </form>
         <div>
-          <h2 className="display text-3xl md:text-4xl">Orders</h2>
-          <p className="kn mt-1 text-xl md:text-2xl">ಆರ್ಡರ್‌ಗಳು</p>
+          <h2 className="display text-[1.55rem] md:text-4xl">Orders</h2>
+          <p className="kn mt-1 text-base md:text-2xl">ಆರ್ಡರ್‌ಗಳು</p>
           {loading ? <p className="mt-4 text-ink/60">Opening the order book… <span className="kn block">ಆರ್ಡರ್ ಪುಸ್ತಕ ತೆರೆಯಲಾಗುತ್ತಿದೆ…</span></p> : null}
           {!loading && orders.length === 0 ? <p className="mt-4 text-ink/60">No orders yet. The shelf is open. <span className="kn block">ಇನ್ನೂ ಆರ್ಡರ್ ಇಲ್ಲ. ಕಪಾಟು ತೆರೆದಿದೆ.</span></p> : null}
           <ul className="panel mt-4 divide-y divide-line px-4">

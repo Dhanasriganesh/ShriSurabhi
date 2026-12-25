@@ -11,7 +11,7 @@ const dots = {
 
 export default function StatusPill({ status }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1 text-sm text-ink">
+    <span className="inline-flex items-center gap-2 rounded-full bg-paper px-2.5 py-1 text-xs text-ink md:text-sm">
       <span className={`h-1.5 w-1.5 rounded-full ${dots[status] || 'bg-ink'}`} />
       <span>
         {statusLabel(status)}

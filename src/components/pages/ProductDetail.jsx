@@ -19,7 +19,7 @@ export default function ProductDetail() {
   const [qty, setQty] = useState(1)
   useTitle(product ? `${product.name} · Shri Surabhi Products` : 'Product · Shri Surabhi Products')
 
-  if (loading) return <div className="wrap pt-24 md:pt-40"><div className="h-64 animate-pulse rounded-[1.35rem] bg-paper md:h-80" /></div>
+  if (loading) return <div className="wrap pt-[calc(4.2rem+env(safe-area-inset-top))] md:pt-40"><div className="h-56 animate-pulse rounded-[1.05rem] bg-paper md:h-80" /></div>
   if (!product || product.active === false) {
     return (
       <div className="wrap py-24 md:py-36">
@@ -42,16 +42,16 @@ export default function ProductDetail() {
   const total = inr(linePrice(product, pack) * qty)
 
   return (
-    <div className="pb-32 pt-24 md:pb-20 md:pt-40">
-      <div className="wrap grid items-center gap-6 md:grid-cols-2 md:gap-12">
-        <div className="panel flex min-h-[220px] items-center justify-center p-3 md:min-h-[420px] md:p-6">
-          <ProductVisual product={product} className="max-h-56 w-full md:max-h-[28rem]" markClassName="h-40 md:h-72" />
+    <div className="pb-28 pt-[calc(3.9rem+env(safe-area-inset-top))] md:pb-20 md:pt-40">
+      <div className="wrap grid items-center gap-4 md:grid-cols-2 md:gap-12">
+        <div className="panel flex min-h-[180px] items-center justify-center p-3 md:min-h-[420px] md:p-6">
+          <ProductVisual product={product} className="max-h-48 w-full md:max-h-[28rem]" markClassName="h-36 md:h-72" />
         </div>
         <div>
-          <p className="eyebrow hidden md:block">{product.grain}</p>
-          {product.grainKn ? <p className="kn mt-1 hidden text-sm text-ink/70 md:block">{product.grainKn}</p> : null}
-          <h1 className="display mt-1 text-[2.1rem] md:mt-3 md:text-6xl">{product.name}</h1>
-          {product.nameKn ? <p className="kn mt-1 text-xl md:mt-3 md:text-3xl">{product.nameKn}</p> : null}
+          <p className="eyebrow">{product.grain}</p>
+          {product.grainKn ? <p className="kn mt-0.5 text-xs text-ink/70 md:text-sm">{product.grainKn}</p> : null}
+          <h1 className="display mt-1 text-[1.85rem] md:mt-3 md:text-6xl">{product.name}</h1>
+          {product.nameKn ? <p className="kn mt-1 text-base md:mt-3 md:text-3xl">{product.nameKn}</p> : null}
           <p className="mt-3 hidden text-lg text-ink/70 md:block">{product.tagline}</p>
           {product.taglineKn ? <p className="kn mt-2 hidden text-base text-ink/70 md:block">{product.taglineKn}</p> : null}
           <p className="mt-4 hidden max-w-lg leading-relaxed text-ink/80 md:block">{product.description}</p>
@@ -74,18 +74,17 @@ export default function ProductDetail() {
             ))}
           </div>
 
-          <div className="mt-5 md:mt-8">
-            <p className="text-sm text-ink/60">Pack</p>
-            <p className="kn text-sm text-ink/60">ಪ್ಯಾಕ್</p>
-            <div className="mt-2 grid grid-cols-3 gap-2 md:flex md:flex-wrap">
+          <div className="mt-4 md:mt-8">
+            <p className="text-xs text-ink/60">Pack · <span className="kn">ಪ್ಯಾಕ್</span></p>
+            <div className="mt-2 grid grid-cols-3 gap-1.5 md:flex md:flex-wrap">
               {PACKS.map((kg) => (
                 <button
                   key={kg}
                   type="button"
                   onClick={() => { setPack(kg); setQty(1) }}
-                  className={`rounded-2xl px-2 py-3 text-left text-sm md:px-4 ${pack === kg ? 'bg-ink text-cream shadow-md' : 'bg-white shadow-sm'}`}
+                  className={`rounded-[0.85rem] px-2 py-2.5 text-left text-sm md:px-4 ${pack === kg ? 'bg-ink text-cream shadow-md' : 'border border-line bg-white'}`}
                 >
-                  <span className="block">{kg} kg</span>
+                  <span className="block font-medium">{kg} kg</span>
                   <span className={`block text-xs ${pack === kg ? 'text-cream/80' : 'text-ink/50'}`}>{inr(linePrice(product, kg))}</span>
                   <span className={`hidden text-xs md:block ${pack === kg ? 'text-cream/80' : 'text-ink/50'}`}>{packNote(kg)}</span>
                   <span className={`kn hidden text-xs md:block ${pack === kg ? 'text-cream/80' : 'text-ink/50'}`}>{packNoteKn(kg)}</span>
@@ -131,18 +130,18 @@ export default function ProductDetail() {
 
       {related.length > 0 ? (
         <div className="wrap mt-10 md:mt-20">
-          <h2 className="display text-3xl md:text-4xl">Alongside it</h2>
-          <p className="kn mt-1 text-lg md:mt-2 md:text-2xl">ಇದರ ಜೊತೆಗೆ</p>
-          <div className="mt-4 grid grid-cols-2 gap-2 md:mt-6 md:gap-5 lg:grid-cols-3">
+          <h2 className="display text-[1.45rem] md:text-4xl">Alongside it</h2>
+          <p className="kn mt-1 text-sm md:mt-2 md:text-2xl">ಇದರ ಜೊತೆಗೆ</p>
+          <div className="mt-3 grid grid-cols-2 gap-2 md:mt-6 md:gap-5 lg:grid-cols-3">
             {related.map((item) => <ProductCard key={item.id} product={item} />)}
           </div>
         </div>
       ) : null}
 
-      <div className="fixed inset-x-3 bottom-[calc(4.7rem+env(safe-area-inset-bottom))] z-30 rounded-[1.4rem] bg-white/95 p-2 shadow-[0_12px_28px_rgba(133,14,6,0.12)] md:hidden">
+      <div className="fixed inset-x-3 bottom-[calc(4.15rem+env(safe-area-inset-bottom))] z-30 rounded-[0.95rem] border border-white/70 bg-white/95 p-1.5 shadow-[0_10px_22px_rgba(42,22,18,0.1)] md:hidden">
         <button
           type="button"
-          className="btn btn-solid w-full !min-h-0 py-2.5"
+          className="btn btn-solid w-full"
           disabled={soldOut}
           onClick={() => addItem(product, pack, qty)}
         >

@@ -116,7 +116,7 @@ export default function Checkout() {
         ledeKn="ಗಿರಣಿಯಿಂದ ಆರ್ಡರ್ ದೃಢಪಡಿಸಿ, ನಂತರ ವಿತರಣೆಯ ವೇಳೆ ಪಾವತಿ ಪಡೆಯುತ್ತೇವೆ."
       />
       <form className="wrap grid gap-10 lg:grid-cols-[1.2fr_0.8fr]" onSubmit={onSubmit}>
-        <div className="panel grid gap-4 p-4 md:p-6">
+        <div className="panel grid gap-3 p-3.5 md:gap-4 md:p-6">
           <Field label="Name" labelKn="ಹೆಸರು">
             <input className="field" value={form.name} onChange={(event) => set('name', event.target.value)} required />
           </Field>
@@ -144,7 +144,7 @@ export default function Checkout() {
                 ['cod', 'Cash on delivery', 'ವಿತರಣೆಯ ವೇಳೆ ನಗದು'],
                 ['upi', 'UPI when confirmed', 'ದೃಢಪಡಿಸಿದ ನಂತರ ಯುಪಿಐ'],
               ].map(([id, label, labelKn]) => (
-                <label key={id} className={`cursor-pointer rounded-2xl px-4 py-3 text-sm ${form.payment === id ? 'bg-ink text-cream shadow-md' : 'bg-white shadow-sm'}`}>
+                <label key={id} className={`cursor-pointer rounded-[0.85rem] px-3 py-2.5 text-sm ${form.payment === id ? 'bg-ink text-cream shadow-md' : 'border border-line bg-white'}`}>
                   <input className="sr-only" type="radio" name="payment" checked={form.payment === id} onChange={() => set('payment', id)} />
                   <Bi en={label} kn={labelKn} knClassName="text-xs" />
                 </label>
@@ -156,8 +156,8 @@ export default function Checkout() {
             {busy ? <Bi en="Placing…" kn="ಆರ್ಡರ್ ಆಗುತ್ತಿದೆ…" /> : <Bi en={`Place order · ${inr(total)}`} kn={`ಆರ್ಡರ್ ಮಾಡಿ · ${inr(total)}`} />}
           </button>
         </div>
-        <aside className="panel order-first h-fit p-4 md:p-6 lg:order-none">
-          <h2 className="font-display text-2xl md:text-3xl">Your order</h2>
+        <aside className="panel order-first h-fit p-3.5 md:p-6 lg:order-none">
+          <h2 className="display text-[1.45rem] md:text-3xl">Your order</h2>
           <p className="kn mt-1 text-lg md:text-xl">ನಿಮ್ಮ ಆರ್ಡರ್</p>
           <ul className="mt-4 space-y-3 text-sm">
             {lines.map((line) => (

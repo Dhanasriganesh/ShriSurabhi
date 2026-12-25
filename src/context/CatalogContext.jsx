@@ -2,12 +2,13 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { firebaseReady } from '../firebase/config'
 import { byShelf, cloneCatalogue, enrichCatalogue } from '../data/catalogue'
-import { writeJson } from '../lib/storage'
+import { onLocal } from '../lib/storage'
 import {
-  KEYS,
   loadStoredProducts,
+  markCataloguePublished,
   publishProducts,
   removeProductDoc,
+  saveStoredProducts,
   upsertProduct,
   watchProducts,
 } from '../services/db'
@@ -25,12 +26,28 @@ export function CatalogProvider({ children }) {
   previewRef.current = preview
 
   useEffect(() => {
-    if (!firebaseReady) return undefined
+    if (!firebaseReady) {
+      const sync = () => {
+        const stored = loadStoredProducts()
+        setProducts(enrichCatalogue(stored))
+      }
+      const off = onLocal('products', sync)
+      window.addEventListener('storage', sync)
+      return () => {
+        off()
+        window.removeEventListener('storage', sync)
+      }
+    }
     return watchProducts((list, meta) => {
+      if (meta?.error) {
+        setDbError('Firestore is not readable yet. Publish the security rules to go live.')
+        setLoading(false)
+        return
+      }
       if (meta?.preview) setProducts(cloneCatalogue())
-      else setProducts(enrichCatalogue(list))
+      else setProducts(enrichCatalogue(list || []))
       setPreview(Boolean(meta?.preview))
-      setDbError(meta?.error ? 'Firestore is not readable yet. Publish the security rules to go live.' : '')
+      setDbError('')
       setLoading(false)
     })
   }, [])
@@ -38,7 +55,7 @@ export function CatalogProvider({ children }) {
   async function persistLocal(next) {
     setProducts(next)
     productsRef.current = next
-    writeJson(KEYS.products, next)
+    saveStoredProducts(next)
   }
 
   async function saveProduct(product) {
@@ -53,8 +70,12 @@ export function CatalogProvider({ children }) {
     }
     if (previewRef.current) await publishProducts(next)
     else await upsertProduct(product)
+    await markCataloguePublished()
+    setPreview(false)
+    previewRef.current = false
     setProducts(next)
     productsRef.current = next
+    saveStoredProducts(next)
   }
 
   async function deleteProduct(id) {
@@ -63,13 +84,14 @@ export function CatalogProvider({ children }) {
       await persistLocal(next)
       return
     }
-    if (previewRef.current) {
-      if (next.length) await publishProducts(next)
-    } else {
-      await removeProductDoc(id)
-    }
+    if (previewRef.current) await publishProducts(next)
+    await removeProductDoc(id)
+    await markCataloguePublished()
+    setPreview(false)
+    previewRef.current = false
     setProducts(next)
     productsRef.current = next
+    saveStoredProducts(next)
   }
 
   async function publishCatalogue() {
@@ -79,6 +101,9 @@ export function CatalogProvider({ children }) {
       return
     }
     await publishProducts(list)
+    await markCataloguePublished()
+    setPreview(false)
+    previewRef.current = false
   }
 
   async function deductStock(lines) {
@@ -98,8 +123,12 @@ export function CatalogProvider({ children }) {
     const changed = next.filter((product) => used[product.id] != null)
     if (previewRef.current) await publishProducts(next)
     else await Promise.all(changed.map((product) => upsertProduct(product)))
+    await markCataloguePublished()
+    setPreview(false)
+    previewRef.current = false
     setProducts(next)
     productsRef.current = next
+    saveStoredProducts(next)
   }
 
   const value = {

@@ -49,20 +49,20 @@ export default function Login() {
   }
 
   return (
-    <div className="pb-8 pt-24 md:pb-20 md:pt-40">
-      <div className="wrap grid items-center gap-6 md:grid-cols-2 md:gap-12">
+    <div className="pb-8 pt-[calc(3.9rem+env(safe-area-inset-top))] md:pb-20 md:pt-40">
+      <div className="wrap grid items-center gap-4 md:grid-cols-2 md:gap-12">
         <div>
           <div className="hidden md:block">
             <Logo size="hero" />
           </div>
           <p className="eyebrow md:mt-6">Your account</p>
-          <p className="kn mt-1 text-sm">ನಿಮ್ಮ ಖಾತೆ</p>
-          <h1 className="display mt-2 text-[2.15rem] md:mt-3 md:text-6xl">Sign in to the mill.</h1>
-          <p className="kn mt-2 text-xl md:mt-3 md:text-3xl">ಗಿರಣಿಗೆ ಪ್ರವೇಶಿಸಿ.</p>
+          <p className="kn mt-0.5 text-xs md:text-sm">ನಿಮ್ಮ ಖಾತೆ</p>
+          <h1 className="display mt-1.5 text-[1.85rem] md:mt-3 md:text-6xl">Sign in to the mill.</h1>
+          <p className="kn mt-1 text-base md:mt-3 md:text-3xl">ಗಿರಣಿಗೆ ಪ್ರವೇಶಿಸಿ.</p>
           <p className="mt-4 hidden max-w-md text-lg text-ink/70 md:block">Orders, reorders, and the admin desk all start here.</p>
           <p className="kn mt-2 hidden max-w-md text-ink/70 md:block">ಆರ್ಡರ್, ಮರು ಆರ್ಡರ್ ಮತ್ತು ನಿರ್ವಾಹಕ ಕಚೇರಿ ಇಲ್ಲಿಂದಲೇ ಶುರು.</p>
         </div>
-        <form className="panel grid gap-4 p-4 md:p-8" onSubmit={onSubmit}>
+        <form className="panel grid gap-3 p-3.5 md:gap-4 md:p-8" onSubmit={onSubmit}>
           <Field label="Email" labelKn="ಇಮೇಲ್">
             <input className="field" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required autoComplete="email" />
           </Field>

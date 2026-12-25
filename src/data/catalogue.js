@@ -377,10 +377,8 @@ export function asProduct(data, id) {
 export function enrichCatalogue(list) {
   const defaults = cloneCatalogue()
   const byDefault = new Map(defaults.map((item) => [item.id, item]))
+  if (Array.isArray(list) && list.length === 0) return []
   const source = Array.isArray(list) && list.length ? list : defaults
-  const ids = new Set(source.map((item) => item.id))
-  const starter = ['wheat', 'jowar', 'ragi', 'bajra', 'rice', 'besan', 'maida', 'multigrain']
-  const looksStarter = starter.every((id) => ids.has(id))
   const next = source.map((item) => {
     const base = byDefault.get(item.id)
     if (!base) return item
@@ -398,10 +396,5 @@ export function enrichCatalogue(list) {
       bestForKn: item.bestForKn?.length ? item.bestForKn : base.bestForKn,
     }
   })
-  if (looksStarter) {
-    defaults.forEach((item) => {
-      if (!ids.has(item.id)) next.push(item)
-    })
-  }
   return next.sort(byShelf)
 }

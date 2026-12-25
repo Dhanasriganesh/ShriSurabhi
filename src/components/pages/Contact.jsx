@@ -63,7 +63,7 @@ export default function Contact() {
         ledeKn="ಆರ್ಡರ್, 50 ಕೆಜಿಗಿಂತ ಹೆಚ್ಚು ಸಗಟು, ಅಥವಾ ಧಾನ್ಯದ ಪ್ರಶ್ನೆ. ಟಿಪ್ಪಣಿ ಕರೆ ಕೇಂದ್ರಕ್ಕಲ್ಲ, ಗಿರಣಿಗೆ ತಲುಪುತ್ತದೆ."
       />
       <div className="wrap grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
-        <aside className="panel space-y-3 p-4 text-sm leading-relaxed text-ink/75 md:space-y-4 md:p-6">
+        <aside className="panel space-y-2.5 p-3.5 text-sm leading-relaxed text-ink/75 md:space-y-4 md:p-6">
           {settings.hours ? <p><span className="text-ink">Hours. </span>{settings.hours}</p> : null}
           {settings.hoursKn ? <p className="kn"><span className="text-ink">ಸಮಯ. </span>{settings.hoursKn}</p> : null}
           {settings.address ? <p><span className="text-ink">Dispatch. </span>{settings.address}</p> : null}
@@ -81,7 +81,7 @@ export default function Contact() {
             <p className="kn mt-1 text-ink/70">{form.email} ಗೆ ಉತ್ತರಿಸುತ್ತೇವೆ.</p>
           </div>
         ) : (
-          <form className="panel grid gap-4 p-4 md:p-8" onSubmit={onSubmit}>
+          <form className="panel grid gap-3 p-3.5 md:gap-4 md:p-8" onSubmit={onSubmit}>
             <Field label="Name" labelKn="ಹೆಸರು">
               <input className="field" value={form.name} onChange={(event) => set('name', event.target.value)} required />
             </Field>

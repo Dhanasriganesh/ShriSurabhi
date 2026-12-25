@@ -4,8 +4,6 @@ import Field from '../ui/Field'
 import Bi from '../ui/Bi'
 import Logo from '../ui/Logo'
 import { useAuth } from '../../context/AuthContext'
-import { firebaseReady } from '../../firebase/config'
-import { DEMO_ADMIN } from '../../data/brand'
 import { useTitle } from '../../lib/useTitle'
 
 export default function Login() {
@@ -81,12 +79,6 @@ export default function Login() {
             New here? <Link to="/register" state={{ from }} className="text-ink underline underline-offset-4">Create an account</Link>
             <span className="kn mt-1 block">ಹೊಸಬರೇ? <Link to="/register" state={{ from }} className="underline underline-offset-4">ಖಾತೆ ತೆರೆಯಿರಿ</Link></span>
           </p>
-          {!firebaseReady ? (
-            <p className="rounded-2xl bg-paper p-3 text-sm text-ink/70">
-              This browser is standing in until Firebase is connected. Mill admin: {DEMO_ADMIN.email} · {DEMO_ADMIN.password}
-              <span className="kn mt-1 block">ಫೈರ್‌ಬೇಸ್ ಸಂಪರ್ಕವಾಗುವವರೆಗೆ ಈ ಬ್ರೌಸರ್ ಬದಲಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</span>
-            </p>
-          ) : null}
         </form>
       </div>
     </div>
